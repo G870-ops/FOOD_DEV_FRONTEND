@@ -78,3 +78,35 @@
     gap: 35px;
   }
 }
+
+.footer-social-icons {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.footer-social-icons a:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.footer-social-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #d9d9d9;
+  color: #d9d9d9;
+  background: transparent;
+  cursor: pointer;
+}
+
+.footer-social-circle:hover {
+  border-color: tomato;
+  color: tomato;
+}
