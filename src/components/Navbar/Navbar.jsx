@@ -59,23 +59,13 @@ const Navbar = ({ setShowLogin }) => {
       {showLocModal && <LocationModal onClose={() => setShowLocModal(false)} />}
       {showDineModal && <DineOutModal onClose={() => setShowDineModal(false)} />}
       <div className='navbar'>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+        <div className="navbar-left-group">
           <Link to='/'><img src={assets.logo} alt="Logo" className='logo' /></Link>
           <button
             type="button"
+            className="navbar-loc-btn"
             onClick={() => setShowLocModal(true)}
             title="Change delivery location"
-            style={{
-              padding: '6px 12px',
-              borderRadius: '20px',
-              border: '1px solid rgba(148,163,184,0.35)',
-              background: 'rgba(255,255,255,0.1)',
-              fontSize: '12px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '5px',
-              cursor: 'pointer'
-            }}
           >
             📍 <strong>{location?.label}</strong> <span>• ⚡ {location?.eta}</span>
           </button>
@@ -100,19 +90,10 @@ const Navbar = ({ setShowLogin }) => {
           {/* Zomato Master Pure Veg Mode Toggle */}
           <button
             type="button"
+            className={`navbar-veg-btn ${pureVegMode ? 'active' : ''}`}
             onClick={() => {
               setPureVegMode(!pureVegMode);
               showToast(!pureVegMode ? "Pure Veg Mode ON 🌿" : "All Dishes Mode ON", "info");
-            }}
-            style={{
-              padding: '6px 11px',
-              borderRadius: '20px',
-              border: pureVegMode ? '1px solid #22c55e' : '1px solid rgba(148,163,184,0.35)',
-              background: pureVegMode ? 'rgba(34,197,94,0.18)' : 'transparent',
-              color: pureVegMode ? '#22c55e' : 'inherit',
-              fontSize: '12px',
-              fontWeight: 600,
-              cursor: 'pointer'
             }}
             title="Zomato Pure Veg Mode"
           >

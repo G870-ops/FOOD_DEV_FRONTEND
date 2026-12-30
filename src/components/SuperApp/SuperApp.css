@@ -441,3 +441,57 @@ body.dark .offer-card {
   border-radius: 10px;
   z-index: 2;
 }
+
+@media (max-width: 750px) {
+  .offers-strip {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .offers-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .offer-card {
+    min-width: 245px;
+    flex-shrink: 0;
+    padding: 10px 12px;
+  }
+
+  .mood-picker-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .mood-picker-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mood-chip {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .support-widget-wrap {
+    bottom: 78px;
+    right: 14px;
+    left: auto;
+  }
+
+  .support-fab {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .floating-cart-bar {
+    bottom: 12px;
+    width: 92%;
+    padding: 10px 16px;
+  }
+}

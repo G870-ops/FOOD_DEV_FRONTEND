@@ -94,3 +94,11 @@ body.dark .food-item:hover {
 .theme-toggle-icon:hover {
   transform: scale(1.1) rotate(15deg);
 }
+
+@media (max-width: 750px) {
+  .app,
+  .App {
+    width: 92%;
+    margin: auto;
+  }
+}

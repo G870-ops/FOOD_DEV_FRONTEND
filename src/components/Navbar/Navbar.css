@@ -268,3 +268,77 @@ body.dark .navbar-floating-search {
   font-size: 12px;
   cursor: pointer;
 }
+
+.navbar-left-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.navbar-loc-btn {
+  padding: 6px 12px !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  font-size: 12px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.navbar-veg-btn {
+  padding: 6px 11px !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+  background: transparent !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.navbar-veg-btn.active {
+  border-color: #22c55e !important;
+  background: rgba(34, 197, 94, 0.18) !important;
+  color: #22c55e !important;
+}
+
+.navbar button {
+  white-space: nowrap;
+}
+
+@media (max-width: 750px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 0;
+  }
+
+  .navbar-left-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .navbar-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .navbar-loc-btn {
+    font-size: 11px !important;
+    padding: 5px 10px !important;
+  }
+
+  .navbar-veg-btn {
+    font-size: 11px !important;
+    padding: 5px 9px !important;
+  }
+
+  .navbar button {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
