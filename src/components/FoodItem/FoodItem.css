@@ -192,3 +192,89 @@
     transform: translateY(0);
   }
 }
+
+/* 3D Card Tilt & Enhanced Badges */
+.food-item-3d-wrap {
+  perspective: 1000px;
+}
+
+.food-item {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.food-fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.food-fav-btn.is-fav {
+  color: #fb7185;
+  border-color: rgba(244, 63, 94, 0.6);
+  background: rgba(244, 63, 94, 0.2);
+}
+
+.inspect-3d-stage-btn {
+  position: absolute;
+  bottom: 15px;
+  left: 12px;
+  background: rgba(15, 23, 42, 0.8);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 10px;
+  font-size: 11px;
+  border-radius: 12px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.inspect-3d-stage-btn:hover {
+  border-color: #ff6347;
+  color: #ff8c75;
+}
+
+.food-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.food-meta-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.food-veg-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+  border: 1.5px solid #22c55e;
+  position: relative;
+}
+
+.food-veg-dot.nonveg {
+  border-color: #ef4444;
+}
+
+.food-rating-pill {
+  color: #facc15;
+  font-weight: 600;
+}

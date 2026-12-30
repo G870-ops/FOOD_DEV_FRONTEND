@@ -207,3 +207,64 @@
         right: -8px;
     }
 }
+
+.navbar-wrapper {
+  position: relative;
+  z-index: 50;
+}
+
+.navbar-search-icon .dot {
+  min-width: 18px;
+  min-height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: -8px;
+  right: -10px;
+}
+
+.cart-count-badge {
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.navbar-floating-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 99, 71, 0.35);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.25s ease;
+}
+
+body.dark .navbar-floating-search {
+  background: rgba(15, 23, 42, 0.9);
+  border-color: rgba(0, 255, 204, 0.45);
+}
+
+.navbar-floating-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  color: inherit;
+}
+
+.navbar-floating-search button {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid tomato;
+  background: transparent;
+  color: tomato;
+  font-size: 12px;
+  cursor: pointer;
+}

@@ -23,3 +23,17 @@
 .app-download-platforms img:hover{
    transform: scale(1.05);
 }
+
+/* 3D Hover Depth for AppDownload & Footer */
+.app-download-platform {
+  perspective: 800px;
+}
+
+.app-download-platform img {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+}
+
+.app-download-platform img:hover {
+  transform: translateY(-6px) rotateX(10deg) scale(1.06);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.2);
+}

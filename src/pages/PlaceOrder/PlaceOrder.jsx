@@ -2,10 +2,26 @@ import { useContext, useState } from 'react';
 import { StoreContext } from '../../context/StoreContext';
 import './PlaceOrder.css';
 import axios from 'axios';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 
 const PlaceOrder = () => {
-  const { getTotalCartAmount, token, food_list, cartItems, url } = useContext(StoreContext);
+  const {
+    getTotalCartAmount,
+    token,
+    food_list,
+    cartItems,
+    setCartItems,
+    url,
+    promoCode,
+    discount,
+    freeDelivery,
+    clearPromoCode,
+    showToast
+  } = useContext(StoreContext);
+
+  const navigate = useNavigate();
+  const [paymentMethod, setPaymentMethod] = useState("COD");
+  const [submitting, setSubmitting] = useState(false);
 
   const [data, setData] = useState({
     firstName: "",
@@ -25,8 +41,15 @@ const PlaceOrder = () => {
     setData((prevData) => ({ ...prevData, [name]: value }));
   };
 
+  const totalCartAmount = typeof getTotalCartAmount === 'function' ? getTotalCartAmount() : 0;
+  const deliveryFee = totalCartAmount === 0 || freeDelivery ? 0 : 2;
+  const USD_TO_INR = 95.08;
+  const totalUSD = totalCartAmount === 0 ? 0 : Math.max(0, totalCartAmount - discount + deliveryFee);
+  const totalINR = totalUSD * USD_TO_INR;
+
   const placeOrder = async (event) => {
     event.preventDefault();
+    setSubmitting(true);
     let orderItems = [];
 
     food_list.forEach((item) => {
@@ -39,29 +62,40 @@ const PlaceOrder = () => {
     let orderData = {
       address: data,
       items: orderItems,
-      amount: getTotalCartAmount() + 2,
+      amount: Number(totalUSD.toFixed(2)),
+      promoCode,
+      discount
     };
 
     try {
-      let response = await axios.post(`${url}/api/order/place`, orderData, { headers: { token } });
-      if (response.data.success) {
-        const { session_url } = response.data;
-        window.location.replace(session_url);
+      if (paymentMethod === "COD") {
+        const response = await axios.post(`${url}/api/order/place-cod`, orderData, { headers: { token } });
+        if (response.data.success) {
+          setCartItems({});
+          clearPromoCode();
+          showToast("Order placed via Cash on Delivery! 🎉", "success");
+          navigate("/myorders");
+        } else {
+          showToast(response.data.message || "Error placing COD order", "error");
+        }
       } else {
-        alert("Error placing order");
+        const response = await axios.post(`${url}/api/order/place`, orderData, { headers: { token } });
+        if (response.data.success) {
+          const { session_url } = response.data;
+          clearPromoCode();
+          window.location.replace(session_url);
+        } else {
+          showToast("Error initiating Stripe payment", "error");
+        }
       }
     } catch (error) {
       console.error("Payment error:", error);
-      alert("Something went wrong while placing the order.");
+      showToast("Something went wrong while placing the order.", "error");
+    } finally {
+      setSubmitting(false);
     }
   };
 
-  const totalCartAmount = typeof getTotalCartAmount === 'function' ? getTotalCartAmount() : 0;
-  const USD_TO_INR = 95.08;
-  const totalUSD = totalCartAmount === 0 ? 0 : totalCartAmount + 2;
-  const totalINR = totalUSD * USD_TO_INR;
-
-  // Redirect instantly if user is not logged in or cart is empty (No useEffect required)
   if (!token || totalCartAmount === 0) {
     return <Navigate to="/cart" replace />;
   }
@@ -93,20 +127,56 @@ const PlaceOrder = () => {
           <div>
             <div className="cart-total-details">
               <p>Subtotal</p>
-              <p>${totalCartAmount} <span className="inr-subtext">(₹{(totalCartAmount * USD_TO_INR).toFixed(2)})</span></p>
+              <p>${totalCartAmount.toFixed(2)} <span className="inr-subtext">(₹{(totalCartAmount * USD_TO_INR).toFixed(2)})</span></p>
             </div>
             <hr />
+            {discount > 0 && (
+              <>
+                <div className="cart-total-details" style={{ color: '#22c55e' }}>
+                  <p>Promo ({promoCode})</p>
+                  <p>-${discount.toFixed(2)}</p>
+                </div>
+                <hr />
+              </>
+            )}
             <div className="cart-total-details">
               <p>Delivery Fee</p>
-              <p>${totalCartAmount === 0 ? 0 : 2}</p>
+              <p>${deliveryFee}</p>
             </div>
             <hr />
             <div className="cart-total-details">
               <b>Total</b>
-              <b>${totalUSD} <span className="inr-subtext">(₹{totalINR.toFixed(2)})</span></b>
+              <b>${totalUSD.toFixed(2)} <span className="inr-subtext">(₹{totalINR.toFixed(2)})</span></b>
             </div>
           </div>
-          <button type='submit'>PROCEED TO PAYMENT</button>
+
+          <div className="payment-method-box">
+            <h3>Payment Method</h3>
+            <label className={`payment-option ${paymentMethod === "COD" ? "selected" : ""}`}>
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="COD"
+                checked={paymentMethod === "COD"}
+                onChange={() => setPaymentMethod("COD")}
+              />
+              <span>💵 Cash on Delivery (COD)</span>
+            </label>
+            <label className={`payment-option ${paymentMethod === "Stripe" ? "selected" : ""}`}>
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="Stripe"
+                checked={paymentMethod === "Stripe"}
+                onChange={() => setPaymentMethod("Stripe")}
+              />
+              <span>💳 Online Payment (Stripe)</span>
+            </label>
+          </div>
+
+          <button type='submit' disabled={submitting}>
+            {submitting ? "PROCESSING..." : paymentMethod === "COD" ? "PLACE COD ORDER" : "PROCEED TO PAYMENT"}
+          </button>
         </div>
       </div>
     </form>

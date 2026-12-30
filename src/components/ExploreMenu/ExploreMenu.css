@@ -101,3 +101,32 @@
     margin-top: 8px;
   }
 }
+
+/* 3D Perspective Category Hover */
+.explore-menu-list {
+  perspective: 900px;
+  padding: 10px 4px;
+}
+
+.explore-menu-list-item {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.explore-menu-list-item:hover {
+  transform: translateY(-8px) rotateX(8deg) scale(1.06);
+}
+
+.explore-menu-list-item img.active {
+  box-shadow: 0 12px 24px rgba(255, 99, 71, 0.4);
+  transform: translateZ(14px);
+}
+
+body.dark .explore-menu h1 {
+  color: #f8fafc;
+}
+
+body.dark .explore-menu-text,
+body.dark .explore-menu-list-item p {
+  color: #94a3b8;
+}

@@ -133,3 +133,43 @@
   font-weight: 500;
   margin-left: 4px;
 }
+
+.cart-qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-qty-controls button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 99, 71, 0.5);
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cart-qty-controls button:hover {
+  background: tomato;
+  color: #fff;
+}
+
+.cart-total {
+  padding: 22px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  transform-style: preserve-3d;
+}
+
+body.dark .cart-total,
+body.dark .cart-promocode {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(0, 255, 204, 0.25);
+  padding: 20px;
+  border-radius: 16px;
+}

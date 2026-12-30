@@ -9,17 +9,19 @@ const Verify = () => {
   const success = searchParams.get("success");
   const orderId = searchParams.get("orderId");
 
-  const { url } = useContext(StoreContext);
+  const { url, setCartItems, showToast } = useContext(StoreContext);
   const navigate = useNavigate();
 
   useEffect(() => {
     const verifyPayment = async () => {
       try {
         const response = await axios.post(`${url}/api/order/verify`, { success, orderId });
-        if (response.data.success) {
+        if (response.data.success && success === "true") {
+          setCartItems({});
+          showToast("Payment verified! Order confirmed 🎉", "success");
           navigate("/myorders");
-          navigate("/");
         } else {
+          showToast("Payment cancelled or failed", "error");
           navigate("/");
         }
       } catch (error) {
@@ -29,7 +31,7 @@ const Verify = () => {
     };
 
     verifyPayment();
-  }, [url, success, orderId, navigate]);
+  }, [url, success, orderId, navigate, setCartItems, showToast]);
 
   return (
     <div className='verify'>

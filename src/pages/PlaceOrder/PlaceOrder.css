@@ -78,3 +78,37 @@
   font-weight: 500;
   margin-left: 4px;
 }
+
+.payment-method-box {
+  margin: 18px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.payment-method-box h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.payment-option.selected {
+  border-color: tomato;
+  background: rgba(255, 99, 71, 0.08);
+  transform: translateY(-2px);
+}
+
+body.dark .payment-option.selected {
+  border-color: #00ffcc;
+  background: rgba(0, 255, 204, 0.1);
+}

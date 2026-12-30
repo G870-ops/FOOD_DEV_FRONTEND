@@ -7,63 +7,134 @@ import { StoreContext } from '../../context/StoreContext';
 const Navbar = ({ setShowLogin }) => {
   const [menu, setMenu] = useState("home");
 
-  const { getTotalCartAmount, token, setToken, theme, toggleTheme } = useContext(StoreContext);
+  const {
+    getTotalCartAmount,
+    getTotalCartCount,
+    token,
+    setToken,
+    user,
+    setUser,
+    theme,
+    toggleTheme,
+    searchQuery,
+    setSearchQuery,
+    showSearchBar,
+    setShowSearchBar,
+    showToast
+  } = useContext(StoreContext);
+
   const totalCart = typeof getTotalCartAmount === 'function' ? getTotalCartAmount() : 0;
+  const totalCount = typeof getTotalCartCount === 'function' ? getTotalCartCount() : 0;
   const navigate = useNavigate();
 
   const logout = () => {
     localStorage.removeItem("token");
     setToken("");
+    setUser(null);
+    showToast("Logged out successfully", "info");
     navigate("/");
   };
 
+  const handleSearchToggle = () => {
+    setShowSearchBar((prev) => !prev);
+    if (!showSearchBar) {
+      navigate("/");
+      setTimeout(() => {
+        const el = document.getElementById("food-display");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 150);
+    }
+  };
+
   return (
-    <div className='navbar'>
-      <Link to='/'><img src={assets.logo} alt="Logo" className='logo'/></Link>
-      
-      <ul className='navbar-menu'>
-        <li onClick={() => setMenu("home")} className={menu === "home" ? "active" : ""}>
-          <Link to='/'>Home</Link>
-        </li>
-        <li onClick={() => setMenu("menu")} className={menu === "menu" ? "active" : ""}>
-          <a href='#explore-menu'>Menu</a>
-        </li>
-        <li onClick={() => setMenu("mobile-app")} className={menu === "mobile-app" ? "active" : ""}>
-          <a href='#app-download'>Mobile-App</a>
-        </li>
-        <li onClick={() => setMenu("contact-us")} className={menu === "contact-us" ? "active" : ""}>
-          <a href='#footer'>Contact Us</a>
-        </li>
-      </ul>
+    <div className='navbar-wrapper'>
+      <div className='navbar'>
+        <Link to='/'><img src={assets.logo} alt="Logo" className='logo' /></Link>
 
-      <div className='navbar-right'>
-        {/* Cyber-Neon Theme Toggle Switch */}
-        <div className="theme-toggle-icon" onClick={toggleTheme} title="Toggle Cyber-Neon Mode" style={{ cursor: 'pointer', fontSize: '20px' }}>
-          {theme === 'light' ? '🌙' : '⚡'}
-        </div>
+        <ul className='navbar-menu'>
+          <li onClick={() => setMenu("home")} className={menu === "home" ? "active" : ""}>
+            <Link to='/'>Home</Link>
+          </li>
+          <li onClick={() => setMenu("menu")} className={menu === "menu" ? "active" : ""}>
+            <a href='#explore-menu'>Menu</a>
+          </li>
+          <li onClick={() => setMenu("mobile-app")} className={menu === "mobile-app" ? "active" : ""}>
+            <a href='#app-download'>Mobile-App</a>
+          </li>
+          <li onClick={() => setMenu("contact-us")} className={menu === "contact-us" ? "active" : ""}>
+            <a href='#footer'>Contact Us</a>
+          </li>
+        </ul>
 
-        <img src={assets.search_icon} alt="Search" />
-        <div className="navbar-search-icon">
-          <Link to='/cart'><img src={assets.basket_icon} alt="Cart" /></Link>
-          {totalCart > 0 && <div className="dot"></div>}
-        </div>
-        {!token ? (
-          <button onClick={() => setShowLogin(true)}>sign in</button>
-        ) : (
-          <div className='navbar-profile'>
-            <img src={assets.profile_icon} alt="" />
-            <ul className="nav-profile-dropdown">
-              <li onClick={()=>navigate('/myorders')} >
-                <img src={assets.bag_icon} alt="" /><p>Orders</p>
-              </li>
-              <hr />
-              <li onClick={logout}>
-                <img src={assets.logout_icon} alt="" /><p>Logout</p>
-              </li>
-            </ul>
+        <div className='navbar-right'>
+          {/* Cyber-Neon Theme Toggle Switch */}
+          <div
+            className="theme-toggle-icon"
+            onClick={toggleTheme}
+            title="Toggle Cyber-Neon Mode"
+            style={{ cursor: 'pointer', fontSize: '20px' }}
+          >
+            {theme === 'light' ? '🌙' : '⚡'}
           </div>
-        )}
+
+          <img
+            src={assets.search_icon}
+            alt="Search"
+            onClick={handleSearchToggle}
+            style={{ cursor: 'pointer' }}
+            title="Search dishes"
+          />
+
+          <div className="navbar-search-icon">
+            <Link to='/cart'><img src={assets.basket_icon} alt="Cart" /></Link>
+            {totalCart > 0 && (
+              <div className="dot" title={`${totalCount} items`}>
+                <span className="cart-count-badge">{totalCount}</span>
+              </div>
+            )}
+          </div>
+
+          {!token ? (
+            <button onClick={() => setShowLogin(true)}>sign in</button>
+          ) : (
+            <div className='navbar-profile'>
+              <img src={assets.profile_icon} alt="Profile" />
+              <ul className="nav-profile-dropdown">
+                {user?.name && (
+                  <>
+                    <li style={{ cursor: 'default', fontWeight: 600 }}>
+                      <p>Hi, {user.name.split(' ')[0]}</p>
+                    </li>
+                    <hr />
+                  </>
+                )}
+                <li onClick={() => navigate('/myorders')}>
+                  <img src={assets.bag_icon} alt="" /><p>Orders</p>
+                </li>
+                <hr />
+                <li onClick={logout}>
+                  <img src={assets.logout_icon} alt="" /><p>Logout</p>
+                </li>
+              </ul>
+            </div>
+          )}
+        </div>
       </div>
+
+      {showSearchBar && (
+        <div className="navbar-floating-search">
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search dishes, ingredients, or categories..."
+            autoFocus
+          />
+          {searchQuery && (
+            <button type="button" onClick={() => setSearchQuery("")}>Clear</button>
+          )}
+        </div>
+      )}
     </div>
   );
 };

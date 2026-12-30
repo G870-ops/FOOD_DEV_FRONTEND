@@ -1,16 +1,27 @@
-import { useContext } from 'react' 
+import { useContext, useState } from 'react'
 import './Cart.css'
 import { StoreContext } from '../../context/StoreContext'
 import { useNavigate } from 'react-router-dom';
 import { food_list as staticFoodList } from '../../assets/assets';
 
 const Cart = () => {
-  const { cartItems, food_list, removeFromCart, getTotalCartAmount, url } = useContext(StoreContext);
+  const {
+    cartItems,
+    food_list,
+    addToCart,
+    removeFromCart,
+    getTotalCartAmount,
+    url,
+    promoCode,
+    discount,
+    freeDelivery,
+    applyPromoCode,
+    clearPromoCode
+  } = useContext(StoreContext);
+
+  const [promoInput, setPromoInput] = useState(promoCode || "");
   const navigate = useNavigate();
 
-  // Resolve the correct image for a food item:
-  // The uploaded filename encodes the food index, e.g. "1786731199796food_21.png" → food_21
-  // This avoids all Vercel /images/ 404s.
   const getFoodImage = (item) => {
     const imgName = item.image || '';
     if (imgName.startsWith('http://') || imgName.startsWith('https://')) return imgName;
@@ -19,35 +30,20 @@ const Cart = () => {
       const idx = parseInt(match[1], 10);
       if (idx >= 1 && idx <= staticFoodList.length) return staticFoodList[idx - 1].image;
     }
-    // Fuzzy name fallback
     const norm = (s) => s.trim().replace(/\s+/g, ' ').toLowerCase();
     const found = staticFoodList.find((s) => norm(s.name) === norm(item.name));
     return found ? found.image : `${url}/images/${imgName}`;
   };
 
-  const getSubtotal = () => {
-    if (typeof getTotalCartAmount === 'function') {
-      return getTotalCartAmount();
-    }
-    if (!cartItems || !food_list) return 0;
-    let total = 0;
-    for (const item in cartItems) {
-      if (cartItems[item] > 0) {
-        let itemInfo = food_list.find((product) => product._id === item);
-        if (itemInfo) {
-          total += itemInfo.price * cartItems[item];
-        }
-      }
-    }
-    return total;
-  };
-
-  const subtotal = getSubtotal();
-  
-  // Conversion logic
-  const USD_TO_INR = 95.08; 
-  const totalUSD = subtotal === 0 ? 0 : subtotal + 2;
+  const subtotal = typeof getTotalCartAmount === 'function' ? getTotalCartAmount() : 0;
+  const deliveryFee = subtotal === 0 || freeDelivery ? 0 : 2;
+  const USD_TO_INR = 95.08;
+  const totalUSD = subtotal === 0 ? 0 : Math.max(0, subtotal - discount + deliveryFee);
   const totalINR = totalUSD * USD_TO_INR;
+
+  const handlePromoSubmit = () => {
+    applyPromoCode(promoInput);
+  };
 
   return (
     <div className='cart'>
@@ -70,8 +66,12 @@ const Cart = () => {
                   <img src={getFoodImage(item)} alt={item.name} />
                   <p>{item.name}</p>
                   <p>${item.price}</p>
-                  <p>{cartItems[item._id]}</p>
-                  <p>${item.price * cartItems[item._id]}</p>
+                  <div className="cart-qty-controls">
+                    <button type="button" onClick={() => removeFromCart(item._id)}>−</button>
+                    <span>{cartItems[item._id]}</span>
+                    <button type="button" onClick={() => addToCart(item._id)}>+</button>
+                  </div>
+                  <p>${(item.price * cartItems[item._id]).toFixed(2)}</p>
                   <p onClick={() => removeFromCart(item._id)} className='cross'>x</p>
                 </div>
                 <hr />
@@ -88,20 +88,28 @@ const Cart = () => {
           <div>
             <div className="cart-total-details">
               <p>Subtotal</p>
-              <p>${subtotal} <span className="inr-subtext">(₹{(subtotal * USD_TO_INR).toFixed(2)})</span></p>
+              <p>${subtotal.toFixed(2)} <span className="inr-subtext">(₹{(subtotal * USD_TO_INR).toFixed(2)})</span></p>
             </div>
             <hr />
+            {discount > 0 && (
+              <>
+                <div className="cart-total-details" style={{ color: '#22c55e' }}>
+                  <p>Promo Discount ({promoCode})</p>
+                  <p>-${discount.toFixed(2)}</p>
+                </div>
+                <hr />
+              </>
+            )}
             <div className="cart-total-details">
               <p>Delivery Fee</p>
-              <p>${subtotal === 0 ? 0 : 2}</p>
+              <p>{freeDelivery && subtotal > 0 ? <span style={{ color: '#22c55e' }}>FREE</span> : `$${deliveryFee}`}</p>
             </div>
             <hr />
             <div className="cart-total-details">
               <b>Total</b>
-              <b>${totalUSD} <span className="inr-subtext">(₹{totalINR.toFixed(2)})</span></b>
+              <b>${totalUSD.toFixed(2)} <span className="inr-subtext">(₹{totalINR.toFixed(2)})</span></b>
             </div>
           </div>
-          {/* 👈 Added onClick navigation handler here */}
           <button onClick={() => navigate('/order')}>PROCEED TO CHECKOUT</button>
         </div>
 
@@ -109,9 +117,21 @@ const Cart = () => {
           <div>
             <p>If you have a promo code, enter it here</p>
             <div className="cart-promocode-input">
-              <input type="text" placeholder='promo code' />
-              <button>Submit</button>
+              <input
+                type="text"
+                placeholder='promo code (TOMATO20, WELCOME10, FREEDEL)'
+                value={promoInput}
+                onChange={(e) => setPromoInput(e.target.value)}
+              />
+              {promoCode ? (
+                <button type="button" onClick={() => { clearPromoCode(); setPromoInput(""); }}>Clear</button>
+              ) : (
+                <button type="button" onClick={handlePromoSubmit}>Submit</button>
+              )}
             </div>
+            <p style={{ fontSize: '12px', marginTop: '8px', color: '#94a3b8' }}>
+              Available codes: <b>TOMATO20</b> (20% off), <b>WELCOME10</b> ($10 off), <b>FREEDEL</b> (Free delivery)
+            </p>
           </div>
         </div>
       </div>

@@ -1,29 +1,27 @@
 import { useContext, useState } from 'react'
 import './LoginPopup.css'
-import { assets } from '../../assets/assets' 
+import { assets } from '../../assets/assets'
 import { StoreContext } from '../../context/StoreContext'
-import axios from 'axios' // 👈 Added axios import
+import axios from 'axios'
 
 const LoginPopup = ({ setShowLogin }) => {
+  const { url, setToken, setUser, showToast } = useContext(StoreContext);
 
-  const { url, setToken } = useContext(StoreContext) // 👈 Destructure setToken
-
-  const [currState, setCurrState] = useState("Login")
+  const [currState, setCurrState] = useState("Login");
   const [data, setData] = useState({
     name: "",
     email: "",
     password: ""
-  })
+  });
 
   const onChangeHandler = (event) => {
     const name = event.target.name;
     const value = event.target.value;
-    setData(data => ({ ...data, [name]: value }))
-  }
+    setData(data => ({ ...data, [name]: value }));
+  };
 
-  //  Complete API submit logic
   const onLogin = async (event) => {
-    event.preventDefault(); // Prevents default form refresh
+    event.preventDefault();
 
     let newUrl = url;
     if (currState === "Login") {
@@ -37,16 +35,20 @@ const LoginPopup = ({ setShowLogin }) => {
 
       if (response.data.success) {
         setToken(response.data.token);
-        localStorage.setItem("token", response.data.token); // Save token to localStorage
-        setShowLogin(false); // Close popup on success
+        localStorage.setItem("token", response.data.token);
+        if (response.data.user) {
+          setUser(response.data.user);
+        }
+        showToast(currState === "Login" ? "Welcome back! 🎉" : "Account created! 🎉", "success");
+        setShowLogin(false);
       } else {
-        alert(response.data.message);
+        showToast(response.data.message || "Authentication failed", "error");
       }
     } catch (error) {
       console.error(error);
-      alert("An error occurred during authentication.");
+      showToast("An error occurred during authentication.", "error");
     }
-  }
+  };
 
   return (
     <div className='login-popup'>
@@ -57,34 +59,33 @@ const LoginPopup = ({ setShowLogin }) => {
         </div>
         <div className="login-popup-inputs">
           {currState === "Login" ? null : (
-            <input 
-              name='name' 
-              onChange={onChangeHandler} 
-              value={data.name} 
-              type="text" 
-              placeholder='Your name' 
-              required 
+            <input
+              name='name'
+              onChange={onChangeHandler}
+              value={data.name}
+              type="text"
+              placeholder='Your name'
+              required
             />
           )}
-          <input 
-            name='email' 
-            onChange={onChangeHandler} 
-            value={data.email} 
-            type="email" 
-            placeholder='Your email' 
-            required 
+          <input
+            name='email'
+            onChange={onChangeHandler}
+            value={data.email}
+            type="email"
+            placeholder='Your email'
+            required
           />
-          <input 
-            name='password' 
-            onChange={onChangeHandler} 
-            value={data.password} 
-            type="password" 
-            placeholder='Password' 
-            required 
+          <input
+            name='password'
+            onChange={onChangeHandler}
+            value={data.password}
+            type="password"
+            placeholder='Password'
+            required
           />
         </div>
 
-        
         <button type='submit'>
           {currState === "Sign Up" ? "Create account" : "Login"}
         </button>
@@ -93,7 +94,7 @@ const LoginPopup = ({ setShowLogin }) => {
           <input type="checkbox" required />
           <p>By continuing, I agree to the terms of use & privacy policy.</p>
         </div>
-        
+
         {currState === "Login"
           ? <p>Create a new account? <span onClick={() => setCurrState("Sign Up")}>Click here</span></p>
           : <p>Already have an account? <span onClick={() => setCurrState("Login")}>Login here</span></p>
