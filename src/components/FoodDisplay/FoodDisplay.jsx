@@ -3,16 +3,29 @@ import './FoodDisplay.css';
 import { StoreContext } from '../../context/StoreContext';
 import FoodItem from '../FoodItem/FoodItem';
 
+const MOODS = [
+  { id: 'all', label: '✨ All Moods' },
+  { id: 'rainy', label: '🌧️ Rainy Cravings' },
+  { id: 'party', label: '🎉 Party Mode' },
+  { id: 'fitness', label: '💪 Post-Workout' },
+  { id: 'express', label: '⚡ 10-Min Express' }
+];
+
 const FoodDisplay = ({ category }) => {
-  const { food_list, searchQuery, setSearchQuery, favorites } = useContext(StoreContext);
-  const [dietFilter, setDietFilter] = useState('all'); // 'all' | 'veg' | 'nonveg' | 'favorites'
+  const { food_list, searchQuery, setSearchQuery, favorites, pureVegMode, activeMood, setActiveMood } = useContext(StoreContext);
+  const [dietFilter, setDietFilter] = useState('all'); // 'all' | 'veg' | 'nonveg' | 'quick' | 'budget' | 'favorites'
   const [sortBy, setSortBy] = useState('default'); // 'default' | 'price_asc' | 'price_desc' | 'rating'
 
   const filteredFoods = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
 
     let list = food_list.filter((item) => {
+      if (pureVegMode && item.isVeg === false) return false;
       if (category !== 'All' && item.category !== category) return false;
+      if (activeMood === 'rainy' && !['Street Food', 'Chinese', 'Beverages', 'Noodles', 'Biryani'].includes(item.category)) return false;
+      if (activeMood === 'party' && !['Pizza', 'Burgers', 'Combos', 'Biryani', 'Cake'].includes(item.category)) return false;
+      if (activeMood === 'fitness' && !['Healthy & Keto', 'Salad', 'Breakfast', 'Pure Veg'].includes(item.category)) return false;
+      if (activeMood === 'express' && !item.isExpress && (item.prepTime || 25) > 12) return false;
       if (q) {
         const matchName = item.name?.toLowerCase().includes(q);
         const matchDesc = item.description?.toLowerCase().includes(q);
@@ -36,12 +49,26 @@ const FoodDisplay = ({ category }) => {
     }
 
     return list;
-  }, [food_list, category, searchQuery, dietFilter, sortBy, favorites]);
+  }, [food_list, category, searchQuery, dietFilter, sortBy, favorites, pureVegMode, activeMood]);
 
   return (
     <div className='food-display' id='food-display'>
       <div className="food-display-header">
-        <h2>Top dishes near you</h2>
+        <h2>Top dishes near you {pureVegMode ? '🌿 (Pure Veg Mode)' : ''}</h2>
+      </div>
+
+      <div className="mood-picker-bar">
+        <span style={{ fontSize: '12px', fontWeight: 600, opacity: 0.8 }}>Mood Picker:</span>
+        {MOODS.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            className={`mood-chip ${activeMood === m.id ? 'active' : ''}`}
+            onClick={() => setActiveMood(m.id)}
+          >
+            {m.label}
+          </button>
+        ))}
       </div>
 
       <div className="food-controls-bar">

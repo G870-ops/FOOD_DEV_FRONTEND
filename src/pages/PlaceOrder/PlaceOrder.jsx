@@ -16,7 +16,13 @@ const PlaceOrder = () => {
     discount,
     freeDelivery,
     clearPromoCode,
-    showToast
+    showToast,
+    isGoldMember,
+    deliveryTip,
+    deliverySlot,
+    setDeliverySlot,
+    deliveryInstructions,
+    setDeliveryInstructions
   } = useContext(StoreContext);
 
   const navigate = useNavigate();
@@ -42,9 +48,11 @@ const PlaceOrder = () => {
   };
 
   const totalCartAmount = typeof getTotalCartAmount === 'function' ? getTotalCartAmount() : 0;
-  const deliveryFee = totalCartAmount === 0 || freeDelivery ? 0 : 2;
+  const goldDiscount = isGoldMember ? Number((totalCartAmount * 0.1).toFixed(2)) : 0;
+  const unlockedFreeDel = totalCartAmount === 0 || freeDelivery || isGoldMember || totalCartAmount >= 25;
+  const deliveryFee = unlockedFreeDel ? 0 : 2;
   const USD_TO_INR = 95.08;
-  const totalUSD = totalCartAmount === 0 ? 0 : Math.max(0, totalCartAmount - discount + deliveryFee);
+  const totalUSD = totalCartAmount === 0 ? 0 : Math.max(0, totalCartAmount - discount - goldDiscount + deliveryFee + deliveryTip);
   const totalINR = totalUSD * USD_TO_INR;
 
   const placeOrder = async (event) => {
@@ -119,6 +127,48 @@ const PlaceOrder = () => {
           <input required name='country' onChange={onChangeHandler} value={data.country} type="text" placeholder='Country' />
         </div>
         <input required name='phone' onChange={onChangeHandler} value={data.phone} type="text" placeholder='Phone' />
+
+        {/* Zomato / Swiggy Delivery Slot Scheduler & Instructions */}
+        <div style={{ marginTop: '14px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <label style={{ fontSize: '13px', fontWeight: 600 }}>🕒 Schedule Delivery Slot</label>
+          <select
+            value={deliverySlot}
+            onChange={(e) => setDeliverySlot(e.target.value)}
+            style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+          >
+            <option value="Instant (10-25 mins)">⚡ Instant Express (10-25 mins)</option>
+            <option value="Today 8:00 PM - 8:30 PM">Today 8:00 PM - 8:30 PM</option>
+            <option value="Today 9:00 PM - 9:30 PM">Today 9:00 PM - 9:30 PM</option>
+            <option value="Tomorrow 1:00 PM - 1:30 PM">Tomorrow 1:00 PM - 1:30 PM</option>
+          </select>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', fontSize: '13px' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
+              <input
+                type="checkbox"
+                checked={deliveryInstructions.noContact}
+                onChange={(e) => setDeliveryInstructions({ ...deliveryInstructions, noContact: e.target.checked })}
+              />
+              <span>📦 No-Contact Delivery</span>
+            </label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
+              <input
+                type="checkbox"
+                checked={deliveryInstructions.noBell}
+                onChange={(e) => setDeliveryInstructions({ ...deliveryInstructions, noBell: e.target.checked })}
+              />
+              <span>🔕 Don&apos;t Ring Bell</span>
+            </label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
+              <input
+                type="checkbox"
+                checked={deliveryInstructions.leaveAtGate}
+                onChange={(e) => setDeliveryInstructions({ ...deliveryInstructions, leaveAtGate: e.target.checked })}
+              />
+              <span>🚪 Leave at Gate</span>
+            </label>
+          </div>
+        </div>
       </div>
 
       <div className="place-order-right">

@@ -35,7 +35,8 @@ export const ALL_MENU_CATEGORIES = [
   { menu_name: "Beverages", menu_image: beveragesImg, icon: "🥤" },
   { menu_name: "Healthy & Keto", menu_image: ketoImg, icon: "🥗" },
   { menu_name: "Combos", menu_image: combosImg, icon: "🍱" },
-  { menu_name: "Seafood", menu_image: seafoodImg, icon: "🍤" }
+  { menu_name: "Seafood", menu_image: seafoodImg, icon: "🍤" },
+  { menu_name: "10-Min Mart", menu_image: beveragesImg, icon: "⚡" }
 ];
 
 export const EXPANDED_DISHES = [
@@ -362,5 +363,48 @@ export const EXPANDED_DISHES = [
     rating: 4.9,
     spiceLevel: "Spicy",
     mealType: "Dinner"
+  },
+  // Blinkit 10-Min Instant Mart Essentials
+  {
+    _id: "exp_mart_1",
+    name: "Chilled Cold Coffee & Croissant Pack",
+    image: beveragesImg,
+    price: 9,
+    description: "Blinkit 10-Min Express: Ready-to-drink Belgian cold brew + buttery French croissant.",
+    category: "10-Min Mart",
+    isVeg: true,
+    prepTime: 10,
+    isExpress: true,
+    rating: 4.9,
+    spiceLevel: "Sweet",
+    mealType: "Snack"
+  },
+  {
+    _id: "exp_mart_2",
+    name: "Party Chips, Nachos & Salsa Dip Box",
+    image: streetFoodImg,
+    price: 8,
+    description: "Blinkit 10-Min Express: Crispy tortilla chips, peri-peri fries mix & tangy salsa.",
+    category: "10-Min Mart",
+    isVeg: true,
+    prepTime: 8,
+    isExpress: true,
+    rating: 4.8,
+    spiceLevel: "Medium",
+    mealType: "Snack"
+  },
+  {
+    _id: "exp_mart_3",
+    name: "Fresh Fruit & Berry Smoothie Bowl",
+    image: breakfastImg,
+    price: 11,
+    description: "Blinkit 10-Min Express: Farm-fresh berries, greek yogurt, honey & granola crunch.",
+    category: "10-Min Mart",
+    isVeg: true,
+    prepTime: 9,
+    isExpress: true,
+    rating: 4.9,
+    spiceLevel: "Sweet",
+    mealType: "Breakfast"
   }
 ];

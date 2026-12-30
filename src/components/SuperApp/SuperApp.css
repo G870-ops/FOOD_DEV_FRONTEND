@@ -1,0 +1,443 @@
+.super-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(5, 10, 20, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.super-modal {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 99, 71, 0.4);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.super-modal-wide {
+  max-width: 620px;
+}
+
+.super-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.super-modal-sub {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-top: 4px;
+  margin-bottom: 14px;
+}
+
+.loc-presets {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.loc-preset-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+}
+
+.loc-preset-card.active {
+  border-color: #00ffcc;
+  background: rgba(0, 255, 204, 0.1);
+}
+
+.loc-preset-card p {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.eta-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(250, 204, 21, 0.18);
+  color: #facc15;
+}
+
+.loc-custom-form {
+  display: flex;
+  gap: 8px;
+}
+
+.loc-custom-form select,
+.loc-custom-form input {
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #1e293b;
+  color: #fff;
+  font-size: 13px;
+}
+
+.loc-custom-form input {
+  flex: 1;
+}
+
+.loc-custom-form button {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: none;
+  background: tomato;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gold-pass-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(234, 88, 12, 0.22));
+  border: 1px solid rgba(250, 204, 21, 0.5);
+}
+
+.gold-pass-banner h3 {
+  font-size: 15px;
+  color: #fde047;
+}
+
+.gold-pass-banner p {
+  font-size: 12px;
+  color: #e2e8f0;
+}
+
+.gold-toggle-btn {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid #facc15;
+  background: transparent;
+  color: #facc15;
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gold-toggle-btn.active {
+  background: #facc15;
+  color: #0f172a;
+}
+
+.dine-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dine-form select,
+.dine-form input {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #1e293b;
+  color: #fff;
+  font-size: 13px;
+}
+
+.dine-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.dine-submit-btn {
+  padding: 11px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #ff6347, #ff8c00);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dine-bookings-list {
+  margin-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 12px;
+}
+
+.dine-booking-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  margin-top: 6px;
+}
+
+/* Swiggy / Blinkit Floating Bottom Cart Bar */
+.floating-cart-bar {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 900;
+  width: min(92%, 520px);
+  padding: 12px 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 14px 35px rgba(22, 163, 74, 0.45);
+  cursor: pointer;
+  animation: fadeIn 0.25s ease;
+}
+
+.fcb-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.fcb-count {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.fcb-sub {
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.fcb-right {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Support Chat Widget */
+.support-widget-wrap {
+  position: fixed;
+  bottom: 22px;
+  left: 22px;
+  z-index: 950;
+}
+
+.support-fab {
+  padding: 10px 16px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 99, 71, 0.5);
+  background: rgba(15, 23, 42, 0.92);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.support-chat-box {
+  width: 300px;
+  margin-bottom: 10px;
+  border-radius: 16px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 99, 71, 0.4);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.support-chat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #ff6347, #ff8c00);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.support-chat-head button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.support-chat-msgs {
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-bubble {
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  max-width: 88%;
+}
+
+.chat-bubble.bot {
+  background: rgba(255, 255, 255, 0.08);
+  align-self: flex-start;
+}
+
+.chat-bubble.user {
+  background: rgba(255, 99, 71, 0.25);
+  align-self: flex-end;
+}
+
+.support-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 10px 8px;
+}
+
+.support-quick-chips button {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.support-input-row {
+  display: flex;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.support-input-row input {
+  flex: 1;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 12px;
+  outline: none;
+}
+
+.support-input-row button {
+  padding: 8px 12px;
+  border: none;
+  background: tomato;
+  color: #fff;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Zomato Offers Strip & Mood Picker */
+.offers-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 18px 0 6px;
+}
+
+.offer-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px dashed rgba(255, 99, 71, 0.5);
+}
+
+body.dark .offer-card {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(0, 255, 204, 0.45);
+}
+
+.offer-card strong {
+  font-size: 14px;
+  display: block;
+}
+
+.offer-card span {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.offer-card button {
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: none;
+  background: tomato;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mood-picker-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.mood-chip {
+  padding: 6px 13px;
+  border-radius: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mood-chip.active {
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  color: #fff;
+  border-color: transparent;
+}
+
+.express-10min-badge {
+  position: absolute;
+  top: 42px;
+  left: 10px;
+  background: linear-gradient(135deg, #facc15, #eab308);
+  color: #0f172a;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 10px;
+  z-index: 2;
+}

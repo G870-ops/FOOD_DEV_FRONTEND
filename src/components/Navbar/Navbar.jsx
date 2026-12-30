@@ -3,9 +3,13 @@ import { assets } from '../../assets/assets';
 import './Navbar.css';
 import { Link, useNavigate } from 'react-router-dom';
 import { StoreContext } from '../../context/StoreContext';
+import LocationModal from '../SuperApp/LocationModal';
+import DineOutModal from '../SuperApp/DineOutModal';
 
 const Navbar = ({ setShowLogin }) => {
   const [menu, setMenu] = useState("home");
+  const [showLocModal, setShowLocModal] = useState(false);
+  const [showDineModal, setShowDineModal] = useState(false);
 
   const {
     getTotalCartAmount,
@@ -20,7 +24,11 @@ const Navbar = ({ setShowLogin }) => {
     setSearchQuery,
     showSearchBar,
     setShowSearchBar,
-    showToast
+    showToast,
+    location,
+    pureVegMode,
+    setPureVegMode,
+    isGoldMember
   } = useContext(StoreContext);
 
   const totalCart = typeof getTotalCartAmount === 'function' ? getTotalCartAmount() : 0;
@@ -48,8 +56,30 @@ const Navbar = ({ setShowLogin }) => {
 
   return (
     <div className='navbar-wrapper'>
+      {showLocModal && <LocationModal onClose={() => setShowLocModal(false)} />}
+      {showDineModal && <DineOutModal onClose={() => setShowDineModal(false)} />}
       <div className='navbar'>
-        <Link to='/'><img src={assets.logo} alt="Logo" className='logo' /></Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          <Link to='/'><img src={assets.logo} alt="Logo" className='logo' /></Link>
+          <button
+            type="button"
+            onClick={() => setShowLocModal(true)}
+            title="Change delivery location"
+            style={{
+              padding: '6px 12px',
+              borderRadius: '20px',
+              border: '1px solid rgba(148,163,184,0.35)',
+              background: 'rgba(255,255,255,0.1)',
+              fontSize: '12px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '5px',
+              cursor: 'pointer'
+            }}
+          >
+            📍 <strong>{location?.label}</strong> <span>• ⚡ {location?.eta}</span>
+          </button>
+        </div>
 
         <ul className='navbar-menu'>
           <li onClick={() => setMenu("home")} className={menu === "home" ? "active" : ""}>
@@ -58,8 +88,8 @@ const Navbar = ({ setShowLogin }) => {
           <li onClick={() => setMenu("menu")} className={menu === "menu" ? "active" : ""}>
             <a href='#explore-menu'>Menu</a>
           </li>
-          <li onClick={() => setMenu("mobile-app")} className={menu === "mobile-app" ? "active" : ""}>
-            <a href='#app-download'>Mobile-App</a>
+          <li onClick={() => setShowDineModal(true)} style={{ cursor: 'pointer' }}>
+            <span>{isGoldMember ? '👑 Gold & Dine-Out' : '🍽️ Dine-Out'}</span>
           </li>
           <li onClick={() => setMenu("contact-us")} className={menu === "contact-us" ? "active" : ""}>
             <a href='#footer'>Contact Us</a>
@@ -67,6 +97,27 @@ const Navbar = ({ setShowLogin }) => {
         </ul>
 
         <div className='navbar-right'>
+          {/* Zomato Master Pure Veg Mode Toggle */}
+          <button
+            type="button"
+            onClick={() => {
+              setPureVegMode(!pureVegMode);
+              showToast(!pureVegMode ? "Pure Veg Mode ON 🌿" : "All Dishes Mode ON", "info");
+            }}
+            style={{
+              padding: '6px 11px',
+              borderRadius: '20px',
+              border: pureVegMode ? '1px solid #22c55e' : '1px solid rgba(148,163,184,0.35)',
+              background: pureVegMode ? 'rgba(34,197,94,0.18)' : 'transparent',
+              color: pureVegMode ? '#22c55e' : 'inherit',
+              fontSize: '12px',
+              fontWeight: 600,
+              cursor: 'pointer'
+            }}
+            title="Zomato Pure Veg Mode"
+          >
+            🌿 {pureVegMode ? 'Veg Only' : 'Veg Mode'}
+          </button>
           {/* Cyber-Neon Theme Toggle Switch */}
           <div
             className="theme-toggle-icon"

@@ -122,6 +122,11 @@ const FoodItem = ({ id, name, price, description, image, dish }) => {
               {isFav ? '♥' : '♡'}
             </button>
 
+            {/* Blinkit 10-Min Express Badge */}
+            {(dishObj.isExpress || (dishObj.prepTime && dishObj.prepTime <= 10)) && (
+              <div className="express-10min-badge">⚡ 10 MINS</div>
+            )}
+
             {/* Existing Conditional Interactive 3D Card Simulation Overlay */}
             {isRotating3D && (
               <div className="interactive-3d-viewer">

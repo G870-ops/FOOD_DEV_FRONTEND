@@ -33,6 +33,59 @@ const StoreContextProvider = (props) => {
   // Dish Customizations (portion, spice, cooking note)
   const [customizations, setCustomizations] = useState({});
 
+  // Zomato / Swiggy / Blinkit Super-App Features
+  const [location, setLocation] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("deliveryLocation") || "null") || {
+        label: "Home",
+        address: "MG Road, Sector 14",
+        eta: "10-18 mins"
+      };
+    } catch {
+      return { label: "Home", address: "MG Road, Sector 14", eta: "10-18 mins" };
+    }
+  });
+  const [pureVegMode, setPureVegMode] = useState(false);
+  const [isGoldMember, setIsGoldMember] = useState(() => localStorage.getItem("goldMember") === "true");
+  const [deliveryTip, setDeliveryTip] = useState(0);
+  const [deliverySlot, setDeliverySlot] = useState("Instant (10-25 mins)");
+  const [deliveryInstructions, setDeliveryInstructions] = useState({
+    noContact: false,
+    noBell: false,
+    leaveAtGate: false
+  });
+  const [activeMood, setActiveMood] = useState("all");
+  const [dineBookings, setDineBookings] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("dineBookings") || "[]");
+    } catch {
+      return [];
+    }
+  });
+
+  const updateLocation = (loc) => {
+    setLocation(loc);
+    localStorage.setItem("deliveryLocation", JSON.stringify(loc));
+    showToast(`Delivery location set to ${loc.label} (${loc.eta}) 📍`, "success");
+  };
+
+  const toggleGoldMember = () => {
+    const next = !isGoldMember;
+    setIsGoldMember(next);
+    localStorage.setItem("goldMember", String(next));
+    showToast(
+      next ? "👑 Gold / One Pass Activated! Free Delivery + 10% Off" : "Gold / One Pass Paused",
+      next ? "success" : "info"
+    );
+  };
+
+  const addDineBooking = (booking) => {
+    const updated = [{ ...booking, id: Date.now() }, ...dineBookings];
+    setDineBookings(updated);
+    localStorage.setItem("dineBookings", JSON.stringify(updated));
+    showToast(`Table booked at ${booking.restaurant} for ${booking.guests} guests! 🍽️`, "success");
+  };
+
   const setItemCustomization = (itemId, customObj) => {
     setCustomizations((prev) => ({
       ...prev,
@@ -182,7 +235,15 @@ const StoreContextProvider = (props) => {
       showToast("Promo FREEDEL applied! Free delivery unlocked 🚚", "success");
       return true;
     }
-    showToast("Invalid promo code. Try TOMATO20, WELCOME10, or FREEDEL", "error");
+    if (code === "BLINK10" || code === "GOLD10") {
+      const disc = Number((subtotal * 0.15).toFixed(2));
+      setPromoCode(code);
+      setDiscount(disc);
+      setFreeDelivery(true);
+      showToast(`Promo ${code} applied! Saved $${disc} + Free Delivery ⚡`, "success");
+      return true;
+    }
+    showToast("Invalid promo code. Try TOMATO20, WELCOME10, FREEDEL, or BLINK10", "error");
     return false;
   };
 
@@ -282,7 +343,23 @@ const StoreContextProvider = (props) => {
     removeToast,
     customizations,
     setItemCustomization,
-    getPortionExtra
+    getPortionExtra,
+    location,
+    updateLocation,
+    pureVegMode,
+    setPureVegMode,
+    isGoldMember,
+    toggleGoldMember,
+    deliveryTip,
+    setDeliveryTip,
+    deliverySlot,
+    setDeliverySlot,
+    deliveryInstructions,
+    setDeliveryInstructions,
+    activeMood,
+    setActiveMood,
+    dineBookings,
+    addDineBooking
   };
 
   return (

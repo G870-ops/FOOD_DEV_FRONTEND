@@ -10,6 +10,8 @@ import Verify from './pages/Verify/Verify'
 import MyOrders from './pages/MyOrders/MyOrders'
 import ThreeBackground from './components/ThreeD/ThreeBackground'
 import Toast from './components/Toast/Toast'
+import FloatingCartBar from './components/SuperApp/FloatingCartBar'
+import SupportChatWidget from './components/SuperApp/SupportChatWidget'
 import { StoreContext } from './context/StoreContext'
 
 const App = () => {
@@ -32,6 +34,8 @@ const App = () => {
         </Routes>
       </div>
       <Footer />
+      <FloatingCartBar />
+      <SupportChatWidget />
     </>
   )
 }
