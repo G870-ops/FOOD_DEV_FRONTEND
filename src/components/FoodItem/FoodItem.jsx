@@ -94,22 +94,22 @@ const FoodItem = ({ id, name, price, description, image, dish }) => {
               }}
             />
 
-            {/* Existing Interactive 3D Preview Button Badge */}
+            {/* Existing Interactive Card Preview Button Badge */}
             <button
               type="button"
               className="inspect-3d-btn"
               onClick={() => setIsRotating3D(!isRotating3D)}
             >
-              {isRotating3D ? "✨ Exit 3D" : "🔄 3D View"}
+              {isRotating3D ? "✨ Close View" : "🔄 Spin View"}
             </button>
 
-            {/* Full 3D WebGL Stage & Reviews Button */}
+            {/* Full Stage & Reviews Button */}
             <button
               type="button"
               className="inspect-3d-stage-btn"
               onClick={() => setShow3DModal(true)}
             >
-              🧊 3D Stage & Reviews
+              ✨ Dish Details &amp; Reviews
             </button>
 
             {/* Favorite Heart Button */}

@@ -129,7 +129,7 @@ const StoreContextProvider = (props) => {
     setTheme(nextTheme);
     localStorage.setItem("theme", nextTheme);
     showToast(
-      nextTheme === "dark" ? "Cyber-Neon 3D Mode Activated ⚡" : "Classic Warm Mode Activated ☀️",
+      nextTheme === "dark" ? "Cyber-Neon Mode Activated ⚡" : "Classic Warm Mode Activated ☀️",
       "info"
     );
   };

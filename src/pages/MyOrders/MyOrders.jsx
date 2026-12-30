@@ -63,7 +63,7 @@ const MyOrders = () => {
   return (
     <div className='my-orders'>
       <div className="my-orders-header">
-        <h2>My Orders & 3D Live Tracking</h2>
+        <h2>My Orders &amp; Live Tracking</h2>
         <button type="button" className="refresh-orders-btn" onClick={fetchOrders}>
           🔄 Refresh Status
         </button>

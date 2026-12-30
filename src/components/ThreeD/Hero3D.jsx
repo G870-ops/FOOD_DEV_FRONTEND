@@ -171,7 +171,7 @@ const Hero3D = () => {
   return (
     <div
       ref={mountRef}
-      title="Drag to rotate 3D dish"
+      title="Drag to rotate dish"
       style={{
         width: '100%',
         height: '100%',

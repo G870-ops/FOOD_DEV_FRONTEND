@@ -251,7 +251,7 @@ const Dish3DModal = ({ dish, imageUrl, onClose }) => {
               />
             </label>
           </div>
-          <p className="dish3d-hint">Drag anywhere on the 3D plate to inspect 360°</p>
+          <p className="dish3d-hint">Drag anywhere on the plate to inspect 360°</p>
         </div>
 
         <div className="dish3d-right">
