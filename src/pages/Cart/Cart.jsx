@@ -16,7 +16,9 @@ const Cart = () => {
     discount,
     freeDelivery,
     applyPromoCode,
-    clearPromoCode
+    clearPromoCode,
+    customizations,
+    getPortionExtra
   } = useContext(StoreContext);
 
   const [promoInput, setPromoInput] = useState(promoCode || "");
@@ -60,18 +62,29 @@ const Cart = () => {
         <hr />
         {food_list && food_list.map((item, index) => {
           if (cartItems[item._id] > 0) {
+            const extra = getPortionExtra ? getPortionExtra(item._id) : 0;
+            const unitPrice = item.price + extra;
+            const custom = customizations?.[item._id];
             return (
               <div key={item._id || index}>
                 <div className='cart-items-title cart-items-item'>
                   <img src={getFoodImage(item)} alt={item.name} />
-                  <p>{item.name}</p>
-                  <p>${item.price}</p>
+                  <div>
+                    <p>{item.name}</p>
+                    {custom && (
+                      <small style={{ color: '#94a3b8', fontSize: '11px' }}>
+                        {custom.portion || 'Regular'} • {custom.spice || 'Medium'}
+                        {custom.note ? ` • "${custom.note}"` : ''}
+                      </small>
+                    )}
+                  </div>
+                  <p>${unitPrice}</p>
                   <div className="cart-qty-controls">
                     <button type="button" onClick={() => removeFromCart(item._id)}>−</button>
                     <span>{cartItems[item._id]}</span>
                     <button type="button" onClick={() => addToCart(item._id)}>+</button>
                   </div>
-                  <p>${(item.price * cartItems[item._id]).toFixed(2)}</p>
+                  <p>${(unitPrice * cartItems[item._id]).toFixed(2)}</p>
                   <p onClick={() => removeFromCart(item._id)} className='cross'>x</p>
                 </div>
                 <hr />

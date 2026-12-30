@@ -1,5 +1,6 @@
 import { createContext, useEffect, useState, useCallback } from 'react';
 import axios from 'axios';
+import { EXPANDED_DISHES } from '../assets/expandedMenu';
 
 export const StoreContext = createContext(null);
 
@@ -28,6 +29,23 @@ const StoreContextProvider = (props) => {
   const [promoCode, setPromoCode] = useState("");
   const [discount, setDiscount] = useState(0);
   const [freeDelivery, setFreeDelivery] = useState(false);
+
+  // Dish Customizations (portion, spice, cooking note)
+  const [customizations, setCustomizations] = useState({});
+
+  const setItemCustomization = (itemId, customObj) => {
+    setCustomizations((prev) => ({
+      ...prev,
+      [itemId]: { ...(prev[itemId] || {}), ...customObj }
+    }));
+  };
+
+  const getPortionExtra = (itemId) => {
+    const p = customizations[itemId]?.portion;
+    if (p === "Medium") return 2;
+    if (p === "Large") return 4;
+    return 0;
+  };
 
   // Toast Notifications
   const [toasts, setToasts] = useState([]);
@@ -99,7 +117,7 @@ const StoreContextProvider = (props) => {
       if (cartItems[item] > 0) {
         let itemInfo = food_list.find((product) => product._id === item);
         if (itemInfo) {
-          totalAmount += itemInfo.price * cartItems[item];
+          totalAmount += (itemInfo.price + getPortionExtra(item)) * cartItems[item];
         }
       }
     }
@@ -178,12 +196,18 @@ const StoreContextProvider = (props) => {
     try {
       const response = await axios.get(url + "/api/food/list");
       if (response.data.success) {
-        setFoodList(response.data.data);
+        const backendItems = response.data.data || [];
+        const existingNames = new Set(backendItems.map((i) => i.name?.trim().toLowerCase()));
+        const extraItems = EXPANDED_DISHES.filter(
+          (d) => !existingNames.has(d.name.trim().toLowerCase())
+        );
+        setFoodList([...backendItems, ...extraItems]);
       } else {
-        console.error("Failed to fetch food list:", response.data.message);
+        setFoodList(EXPANDED_DISHES);
       }
     } catch (error) {
       console.error("Error fetching food list from backend:", error);
+      setFoodList(EXPANDED_DISHES);
     }
   }, [url]);
 
@@ -255,7 +279,10 @@ const StoreContextProvider = (props) => {
     clearPromoCode,
     toasts,
     showToast,
-    removeToast
+    removeToast,
+    customizations,
+    setItemCustomization,
+    getPortionExtra
   };
 
   return (

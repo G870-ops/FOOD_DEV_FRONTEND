@@ -21,6 +21,8 @@ const FoodDisplay = ({ category }) => {
       }
       if (dietFilter === 'veg' && item.isVeg === false) return false;
       if (dietFilter === 'nonveg' && item.isVeg !== false) return false;
+      if (dietFilter === 'quick' && (item.prepTime || 25) > 20) return false;
+      if (dietFilter === 'budget' && Number(item.price) >= 15) return false;
       if (dietFilter === 'favorites' && !favorites.includes(item._id)) return false;
       return true;
     });
@@ -72,6 +74,20 @@ const FoodDisplay = ({ category }) => {
             onClick={() => setDietFilter('nonveg')}
           >
             🍖 Non-Veg
+          </button>
+          <button
+            type="button"
+            className={`filter-pill ${dietFilter === 'quick' ? 'active' : ''}`}
+            onClick={() => setDietFilter('quick')}
+          >
+            ⚡ Quick (&le;20m)
+          </button>
+          <button
+            type="button"
+            className={`filter-pill ${dietFilter === 'budget' ? 'active' : ''}`}
+            onClick={() => setDietFilter('budget')}
+          >
+            💰 Under $15
           </button>
           <button
             type="button"

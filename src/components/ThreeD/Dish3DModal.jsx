@@ -16,8 +16,18 @@ const Dish3DModal = ({ dish, imageUrl, onClose }) => {
     url,
     user,
     showToast,
-    fetchFoodList
+    fetchFoodList,
+    customizations,
+    setItemCustomization,
+    getPortionExtra
   } = useContext(StoreContext);
+
+  const currentCustom = customizations[dish._id] || {
+    portion: 'Regular',
+    spice: dish.spiceLevel || 'Medium',
+    note: ''
+  };
+  const extraPrice = getPortionExtra(dish._id);
 
   const [autoSpin, setAutoSpin] = useState(true);
   const [zoom, setZoom] = useState(5.2);
@@ -258,8 +268,8 @@ const Dish3DModal = ({ dish, imageUrl, onClose }) => {
 
           <div className="dish3d-price-row">
             <div>
-              <span className="dish3d-price">${dish.price}</span>
-              <span className="dish3d-inr"> (₹{(dish.price * 95.08).toFixed(0)})</span>
+              <span className="dish3d-price">${dish.price + extraPrice}</span>
+              <span className="dish3d-inr"> (₹{((dish.price + extraPrice) * 95.08).toFixed(0)})</span>
             </div>
             <button
               type="button"
@@ -268,6 +278,38 @@ const Dish3DModal = ({ dish, imageUrl, onClose }) => {
             >
               {isFav ? '♥ Saved' : '♡ Save'}
             </button>
+          </div>
+
+          {/* Portion, Spice & Cooking Instructions */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '10px', borderRadius: '12px', background: 'rgba(255,255,255,0.05)' }}>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <select
+                value={currentCustom.portion}
+                onChange={(e) => setItemCustomization(dish._id, { portion: e.target.value })}
+                style={{ flex: 1, padding: '6px 8px', borderRadius: '8px', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.15)', fontSize: '12px' }}
+              >
+                <option value="Regular">Portion: Regular</option>
+                <option value="Medium">Portion: Medium (+$2)</option>
+                <option value="Large">Portion: Large (+$4)</option>
+              </select>
+              <select
+                value={currentCustom.spice}
+                onChange={(e) => setItemCustomization(dish._id, { spice: e.target.value })}
+                style={{ flex: 1, padding: '6px 8px', borderRadius: '8px', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.15)', fontSize: '12px' }}
+              >
+                <option value="Mild">Spice: Mild</option>
+                <option value="Medium">Spice: Medium</option>
+                <option value="Spicy">Spice: Spicy 🔥</option>
+                <option value="Sweet">Taste: Sweet</option>
+              </select>
+            </div>
+            <input
+              type="text"
+              placeholder="Cooking note (e.g., extra cheese, no onion/garlic)..."
+              value={currentCustom.note || ''}
+              onChange={(e) => setItemCustomization(dish._id, { note: e.target.value })}
+              style={{ padding: '7px 10px', borderRadius: '8px', background: '#1e293b', color: '#fff', border: '1px solid rgba(255,255,255,0.15)', fontSize: '12px' }}
+            />
           </div>
 
           <div className="dish3d-cart-row">
