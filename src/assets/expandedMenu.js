@@ -1,15 +1,27 @@
 import pizzaImg from './menus/pizza.jpg';
+import margheritaPizzaImg from './menus/margherita_pizza.jpg';
 import burgerImg from './menus/burger.jpg';
+import paneerBurgerImg from './menus/paneer_burger.jpg';
 import biryaniImg from './menus/biryani.jpg';
+import paneerBiryaniImg from './menus/paneer_biryani.jpg';
 import thaliImg from './menus/thali.jpg';
+import nonvegThaliImg from './menus/nonveg_thali.jpg';
 import southIndianImg from './menus/south_indian.jpg';
+import idliVadaImg from './menus/idli_vada.jpg';
 import chineseImg from './menus/chinese.jpg';
+import chickenManchurianImg from './menus/chicken_manchurian.jpg';
 import streetFoodImg from './menus/street_food.jpg';
+import samosaChaatImg from './menus/samosa_chaat.jpg';
 import breakfastImg from './menus/breakfast.jpg';
+import avocadoToastImg from './menus/avocado_toast.jpg';
 import beveragesImg from './menus/beverages.jpg';
+import mangoLassiImg from './menus/mango_lassi.jpg';
 import ketoImg from './menus/keto.jpg';
+import ketoChickenImg from './menus/keto_chicken.jpg';
 import combosImg from './menus/combos.jpg';
+import soloComboImg from './menus/solo_combo.jpg';
 import seafoodImg from './menus/seafood.jpg';
+import fishCurryAppamImg from './menus/fish_curry_appam.jpg';
 
 export const ALL_MENU_CATEGORIES = [
   { menu_name: "Pizza", menu_image: pizzaImg, icon: "🍕" },
@@ -31,7 +43,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_pizza_1",
     name: "Margherita Woodfire Pizza",
-    image: pizzaImg,
+    image: margheritaPizzaImg,
     price: 16,
     description: "Hand-tossed crust topped with San Marzano tomato sauce, fresh mozzarella, and basil.",
     category: "Pizza",
@@ -58,7 +70,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_burger_1",
     name: "Crispy Paneer Crunch Burger",
-    image: burgerImg,
+    image: paneerBurgerImg,
     price: 13,
     description: "Spiced cottage cheese patty with chipotle mayo, pickled jalapenos, and brioche bun.",
     category: "Burgers",
@@ -98,7 +110,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_biryani_2",
     name: "Subz Zafrani Paneer Biryani",
-    image: biryaniImg,
+    image: paneerBiryaniImg,
     price: 15,
     description: "Fragrant long-grain rice layered with marinated paneer, mint, and roasted cashews.",
     category: "Biryani",
@@ -125,7 +137,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_thali_2",
     name: "Deluxe Non-Veg Mughlai Thali",
-    image: thaliImg,
+    image: nonvegThaliImg,
     price: 24,
     description: "Butter Chicken, Mutton Rogan Josh, Garlic Naan, Biryani Rice, Salad & Dessert.",
     category: "Indian Thali",
@@ -152,7 +164,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_south_2",
     name: "Steamed Idli & Medu Vada Platter",
-    image: southIndianImg,
+    image: idliVadaImg,
     price: 10,
     description: "Fluffy rice cakes and crispy lentil donuts paired with hot tiffin sambar.",
     category: "South Indian",
@@ -179,7 +191,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_chinese_2",
     name: "Wok-Tossed Chicken Manchurian Bowl",
-    image: chineseImg,
+    image: chickenManchurianImg,
     price: 15,
     description: "Crispy chicken bites in savory soy-garlic gravy served over vegetable fried rice.",
     category: "Chinese",
@@ -206,7 +218,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_street_2",
     name: "Punjabi Samosa Chaat",
-    image: streetFoodImg,
+    image: samosaChaatImg,
     price: 9,
     description: "Crushed crispy samosas topped with spiced chickpeas, yogurt, mint & tamarind chutneys.",
     category: "Street Food",
@@ -233,7 +245,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_breakfast_2",
     name: "Avocado Toast & Poached Eggs",
-    image: breakfastImg,
+    image: avocadoToastImg,
     price: 13,
     description: "Sourdough toast topped with smashed avocado, chili flakes, and two poached eggs.",
     category: "Breakfast",
@@ -260,7 +272,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_bev_2",
     name: "Mango Saffron Lassi",
-    image: beveragesImg,
+    image: mangoLassiImg,
     price: 7,
     description: "Creamy churned yogurt smoothie infused with Alphonso mango and saffron.",
     category: "Beverages",
@@ -287,7 +299,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_keto_2",
     name: "Keto Herb-Grilled Chicken Bowl",
-    image: ketoImg,
+    image: ketoChickenImg,
     price: 17,
     description: "Low-carb cauliflower rice, grilled chicken breast, olives, and garlic aioli.",
     category: "Healthy & Keto",
@@ -314,7 +326,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_combo_2",
     name: "Solo Craving Saver Meal",
-    image: combosImg,
+    image: soloComboImg,
     price: 18,
     description: "1 Classic Burger + Masala Fries + Chilled Beverage.",
     category: "Combos",
@@ -341,7 +353,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_sea_2",
     name: "Malabar Fish Curry & Appam",
-    image: seafoodImg,
+    image: fishCurryAppamImg,
     price: 21,
     description: "Coastal coconut-tamarind fish curry paired with 2 soft lace-rimmed appams.",
     category: "Seafood",
