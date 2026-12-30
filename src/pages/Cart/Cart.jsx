@@ -26,8 +26,14 @@ const Cart = () => {
 
   const getFoodImage = (item) => {
     const imgName = item.image || '';
-    if (imgName.startsWith('http://') || imgName.startsWith('https://')) return imgName;
-    const match = imgName.match(/food_(\d+)\.png/i);
+    if (
+      imgName.startsWith('http://') ||
+      imgName.startsWith('https://') ||
+      imgName.startsWith('data:') ||
+      imgName.startsWith('blob:') ||
+      imgName.startsWith('/')
+    ) return imgName;
+    const match = imgName.match(/food_(\d+)/i);
     if (match) {
       const idx = parseInt(match[1], 10);
       if (idx >= 1 && idx <= staticFoodList.length) return staticFoodList[idx - 1].image;

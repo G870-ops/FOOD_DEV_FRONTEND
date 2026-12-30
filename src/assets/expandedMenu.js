@@ -1,21 +1,29 @@
-import { assets, food_list } from './assets';
-
-// Helper to safely pick an existing local food image
-const img = (idx) => (food_list[idx - 1] ? food_list[idx - 1].image : assets.header_img);
+import pizzaImg from './menus/pizza.jpg';
+import burgerImg from './menus/burger.jpg';
+import biryaniImg from './menus/biryani.jpg';
+import thaliImg from './menus/thali.jpg';
+import southIndianImg from './menus/south_indian.jpg';
+import chineseImg from './menus/chinese.jpg';
+import streetFoodImg from './menus/street_food.jpg';
+import breakfastImg from './menus/breakfast.jpg';
+import beveragesImg from './menus/beverages.jpg';
+import ketoImg from './menus/keto.jpg';
+import combosImg from './menus/combos.jpg';
+import seafoodImg from './menus/seafood.jpg';
 
 export const ALL_MENU_CATEGORIES = [
-  { menu_name: "Pizza", menu_image: img(25), icon: "🍕" },
-  { menu_name: "Burgers", menu_image: img(15), icon: "🍔" },
-  { menu_name: "Biryani", menu_image: img(21), icon: "🍛" },
-  { menu_name: "Indian Thali", menu_image: img(23), icon: "🍽️" },
-  { menu_name: "South Indian", menu_image: img(22), icon: "🥞" },
-  { menu_name: "Chinese", menu_image: img(31), icon: "🥟" },
-  { menu_name: "Street Food", menu_image: img(7), icon: "🌮" },
-  { menu_name: "Breakfast", menu_image: img(14), icon: "🍳" },
-  { menu_name: "Beverages", menu_image: img(10), icon: "🥤" },
-  { menu_name: "Healthy & Keto", menu_image: img(3), icon: "🥗" },
-  { menu_name: "Combos", menu_image: img(16), icon: "🍱" },
-  { menu_name: "Seafood", menu_image: img(2), icon: "🍤" }
+  { menu_name: "Pizza", menu_image: pizzaImg, icon: "🍕" },
+  { menu_name: "Burgers", menu_image: burgerImg, icon: "🍔" },
+  { menu_name: "Biryani", menu_image: biryaniImg, icon: "🍛" },
+  { menu_name: "Indian Thali", menu_image: thaliImg, icon: "🍽️" },
+  { menu_name: "South Indian", menu_image: southIndianImg, icon: "🥞" },
+  { menu_name: "Chinese", menu_image: chineseImg, icon: "🥟" },
+  { menu_name: "Street Food", menu_image: streetFoodImg, icon: "🌮" },
+  { menu_name: "Breakfast", menu_image: breakfastImg, icon: "🍳" },
+  { menu_name: "Beverages", menu_image: beveragesImg, icon: "🥤" },
+  { menu_name: "Healthy & Keto", menu_image: ketoImg, icon: "🥗" },
+  { menu_name: "Combos", menu_image: combosImg, icon: "🍱" },
+  { menu_name: "Seafood", menu_image: seafoodImg, icon: "🍤" }
 ];
 
 export const EXPANDED_DISHES = [
@@ -23,7 +31,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_pizza_1",
     name: "Margherita Woodfire Pizza",
-    image: img(25),
+    image: pizzaImg,
     price: 16,
     description: "Hand-tossed crust topped with San Marzano tomato sauce, fresh mozzarella, and basil.",
     category: "Pizza",
@@ -36,7 +44,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_pizza_2",
     name: "Pepperoni Overload Pizza",
-    image: img(26),
+    image: pizzaImg,
     price: 19,
     description: "Crispy smoky pepperoni slices layered over bubbling cheddar and mozzarella.",
     category: "Pizza",
@@ -50,7 +58,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_burger_1",
     name: "Crispy Paneer Crunch Burger",
-    image: img(15),
+    image: burgerImg,
     price: 13,
     description: "Spiced cottage cheese patty with chipotle mayo, pickled jalapenos, and brioche bun.",
     category: "Burgers",
@@ -63,7 +71,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_burger_2",
     name: "Double Smash Chicken Burger",
-    image: img(16),
+    image: burgerImg,
     price: 16,
     description: "Juicy grilled double chicken patty, melted aged cheddar, caramelized onions.",
     category: "Burgers",
@@ -77,7 +85,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_biryani_1",
     name: "Hyderabadi Chicken Dum Biryani",
-    image: img(21),
+    image: biryaniImg,
     price: 18,
     description: "Aromatic basmati rice slow-cooked with saffron, caramelized onions, and tender chicken.",
     category: "Biryani",
@@ -90,7 +98,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_biryani_2",
     name: "Subz Zafrani Paneer Biryani",
-    image: img(24),
+    image: biryaniImg,
     price: 15,
     description: "Fragrant long-grain rice layered with marinated paneer, mint, and roasted cashews.",
     category: "Biryani",
@@ -104,7 +112,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_thali_1",
     name: "Royal Maharaja Veg Thali",
-    image: img(23),
+    image: thaliImg,
     price: 20,
     description: "Complete feast with Paneer Butter Masala, Dal Makhani, Jeera Rice, 2 Butter Naan, Raita & Gulab Jamun.",
     category: "Indian Thali",
@@ -117,7 +125,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_thali_2",
     name: "Deluxe Non-Veg Mughlai Thali",
-    image: img(22),
+    image: thaliImg,
     price: 24,
     description: "Butter Chicken, Mutton Rogan Josh, Garlic Naan, Biryani Rice, Salad & Dessert.",
     category: "Indian Thali",
@@ -131,7 +139,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_south_1",
     name: "Crispy Ghee Masala Dosa",
-    image: img(22),
+    image: southIndianImg,
     price: 11,
     description: "Golden fermented crepe stuffed with spiced potato masala, served with sambar & 3 chutneys.",
     category: "South Indian",
@@ -144,7 +152,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_south_2",
     name: "Steamed Idli & Medu Vada Platter",
-    image: img(21),
+    image: southIndianImg,
     price: 10,
     description: "Fluffy rice cakes and crispy lentil donuts paired with hot tiffin sambar.",
     category: "South Indian",
@@ -158,7 +166,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_chinese_1",
     name: "Schezwan Veg Momos & Chili Garlic",
-    image: img(31),
+    image: chineseImg,
     price: 12,
     description: "Steamed and wok-tossed dumplings glazed in fiery house Schezwan sauce.",
     category: "Chinese",
@@ -171,7 +179,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_chinese_2",
     name: "Wok-Tossed Chicken Manchurian Bowl",
-    image: img(32),
+    image: chineseImg,
     price: 15,
     description: "Crispy chicken bites in savory soy-garlic gravy served over vegetable fried rice.",
     category: "Chinese",
@@ -185,7 +193,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_street_1",
     name: "Mumbai Butter Pav Bhaji",
-    image: img(7),
+    image: streetFoodImg,
     price: 10,
     description: "Spiced mashed vegetable curry topped with Amul butter and 2 toasted pav buns.",
     category: "Street Food",
@@ -198,7 +206,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_street_2",
     name: "Punjabi Samosa Chaat",
-    image: img(8),
+    image: streetFoodImg,
     price: 9,
     description: "Crushed crispy samosas topped with spiced chickpeas, yogurt, mint & tamarind chutneys.",
     category: "Street Food",
@@ -212,7 +220,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_breakfast_1",
     name: "Blueberry Maple Pancakes",
-    image: img(17),
+    image: breakfastImg,
     price: 11,
     description: "Stack of 3 fluffy buttermilk pancakes with wild blueberries and pure maple syrup.",
     category: "Breakfast",
@@ -225,7 +233,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_breakfast_2",
     name: "Avocado Toast & Poached Eggs",
-    image: img(14),
+    image: breakfastImg,
     price: 13,
     description: "Sourdough toast topped with smashed avocado, chili flakes, and two poached eggs.",
     category: "Breakfast",
@@ -239,7 +247,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_bev_1",
     name: "Belgian Cold Coffee Frappe",
-    image: img(10),
+    image: beveragesImg,
     price: 8,
     description: "Rich espresso blended with Belgian chocolate ice cream and whipped cream.",
     category: "Beverages",
@@ -252,7 +260,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_bev_2",
     name: "Mango Saffron Lassi",
-    image: img(11),
+    image: beveragesImg,
     price: 7,
     description: "Creamy churned yogurt smoothie infused with Alphonso mango and saffron.",
     category: "Beverages",
@@ -266,7 +274,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_keto_1",
     name: "Quinoa & Grilled Paneer Power Bowl",
-    image: img(3),
+    image: ketoImg,
     price: 15,
     description: "High-protein quinoa bowl with roasted veggies, avocado, and lemon-herb dressing.",
     category: "Healthy & Keto",
@@ -279,7 +287,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_keto_2",
     name: "Keto Herb-Grilled Chicken Bowl",
-    image: img(4),
+    image: ketoImg,
     price: 17,
     description: "Low-carb cauliflower rice, grilled chicken breast, olives, and garlic aioli.",
     category: "Healthy & Keto",
@@ -293,7 +301,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_combo_1",
     name: "Weekend Party Feast Combo (For 4)",
-    image: img(27),
+    image: combosImg,
     price: 38,
     description: "2 Large Pizzas + 2 Crispy Burgers + Garlic Bread + 4 Cold Coffees.",
     category: "Combos",
@@ -306,7 +314,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_combo_2",
     name: "Solo Craving Saver Meal",
-    image: img(16),
+    image: combosImg,
     price: 18,
     description: "1 Classic Burger + Masala Fries + Chilled Beverage.",
     category: "Combos",
@@ -320,7 +328,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_sea_1",
     name: "Garlic Butter Grilled Prawns",
-    image: img(2),
+    image: seafoodImg,
     price: 22,
     description: "Jumbo prawns seared in herb garlic butter, served with lemon wedges and dip.",
     category: "Seafood",
@@ -333,7 +341,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_sea_2",
     name: "Malabar Fish Curry & Appam",
-    image: img(1),
+    image: seafoodImg,
     price: 21,
     description: "Coastal coconut-tamarind fish curry paired with 2 soft lace-rimmed appams.",
     category: "Seafood",

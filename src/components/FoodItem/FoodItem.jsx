@@ -20,8 +20,8 @@ const FoodItem = ({ id, name, price, description, image, dish }) => {
   const isFav = favorites.includes(id);
 
   const getFoodIndexFromFilename = (imgName) => {
-    if (!imgName) return null;
-    const match = imgName.match(/food_(\d+)\.png/i);
+    if (!imgName || typeof imgName !== 'string') return null;
+    const match = imgName.match(/food_(\d+)/i);
     return match ? parseInt(match[1], 10) : null;
   };
 
@@ -39,7 +39,14 @@ const FoodItem = ({ id, name, price, description, image, dish }) => {
 
   const getImageUrl = (imgName) => {
     if (!imgName) return getFallbackImage(imgName);
-    if (imgName.startsWith('http://') || imgName.startsWith('https://')) {
+    if (
+      imgName.startsWith('http://') ||
+      imgName.startsWith('https://') ||
+      imgName.startsWith('data:') ||
+      imgName.startsWith('blob:') ||
+      imgName.startsWith('/assets/') ||
+      imgName.startsWith('/')
+    ) {
       return imgName;
     }
     const staticImg = getFallbackImage(imgName);
