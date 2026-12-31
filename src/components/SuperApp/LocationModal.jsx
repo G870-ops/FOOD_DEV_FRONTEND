@@ -29,7 +29,7 @@ const LocationModal = ({ onClose }) => {
       <div className="super-modal" onClick={(e) => e.stopPropagation()}>
         <button className="super-modal-close" onClick={onClose}>✕</button>
         <h3>📍 Select Delivery Location</h3>
-        <p className="super-modal-sub">Blinkit 10-Min Express &amp; Swiggy/Zomato Hyperlocal ETA</p>
+        <p className="super-modal-sub">10-Min Express &amp; Hyperlocal Delivery ETA</p>
 
         <div className="loc-presets">
           {PRESET_LOCATIONS.map((loc) => (

@@ -96,7 +96,7 @@ const Navbar = ({ setShowLogin }) => {
               setPureVegMode(!pureVegMode);
               showToast(!pureVegMode ? "Pure Veg Mode ON 🌿" : "All Dishes Mode ON", "info");
             }}
-            title="Zomato Pure Veg Mode"
+            title="Pure Veg Mode"
           >
             🌿 {pureVegMode ? 'Veg Only' : 'Veg Mode'}
           </button>

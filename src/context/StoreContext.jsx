@@ -235,7 +235,7 @@ const StoreContextProvider = (props) => {
       showToast("Promo FREEDEL applied! Free delivery unlocked 🚚", "success");
       return true;
     }
-    if (code === "BLINK10" || code === "GOLD10") {
+    if (code === "FLASH15" || code === "BLINK10" || code === "GOLD10") {
       const disc = Number((subtotal * 0.15).toFixed(2));
       setPromoCode(code);
       setDiscount(disc);
@@ -243,7 +243,7 @@ const StoreContextProvider = (props) => {
       showToast(`Promo ${code} applied! Saved $${disc} + Free Delivery ⚡`, "success");
       return true;
     }
-    showToast("Invalid promo code. Try TOMATO20, WELCOME10, FREEDEL, or BLINK10", "error");
+    showToast("Invalid promo code. Try TOMATO20, WELCOME10, FREEDEL, or FLASH15", "error");
     return false;
   };
 

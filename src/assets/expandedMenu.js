@@ -367,13 +367,13 @@ export const EXPANDED_DISHES = [
     spiceLevel: "Spicy",
     mealType: "Dinner"
   },
-  // Blinkit 10-Min Instant Mart Essentials
+  // 10-Min Instant Mart Essentials
   {
     _id: "exp_mart_1",
     name: "Chilled Cold Coffee & Croissant Pack",
     image: coldCoffeeCroissantImg,
     price: 9,
-    description: "Blinkit 10-Min Express: Ready-to-drink Belgian cold brew + buttery French croissant.",
+    description: "10-Min Express: Ready-to-drink Belgian cold brew + buttery French croissant.",
     category: "10-Min Mart",
     isVeg: true,
     prepTime: 10,
@@ -387,7 +387,7 @@ export const EXPANDED_DISHES = [
     name: "Party Chips, Nachos & Salsa Dip Box",
     image: nachosSalsaImg,
     price: 8,
-    description: "Blinkit 10-Min Express: Crispy tortilla chips, peri-peri fries mix & tangy salsa.",
+    description: "10-Min Express: Crispy tortilla chips, peri-peri fries mix & tangy salsa.",
     category: "10-Min Mart",
     isVeg: true,
     prepTime: 8,
@@ -401,7 +401,7 @@ export const EXPANDED_DISHES = [
     name: "Fresh Fruit & Berry Smoothie Bowl",
     image: smoothieBowlImg,
     price: 11,
-    description: "Blinkit 10-Min Express: Farm-fresh berries, greek yogurt, honey & granola crunch.",
+    description: "10-Min Express: Farm-fresh berries, greek yogurt, honey & granola crunch.",
     category: "10-Min Mart",
     isVeg: true,
     prepTime: 9,

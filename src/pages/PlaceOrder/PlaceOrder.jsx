@@ -22,7 +22,8 @@ const PlaceOrder = () => {
     deliverySlot,
     setDeliverySlot,
     deliveryInstructions,
-    setDeliveryInstructions
+    setDeliveryInstructions,
+    getPortionExtra
   } = useContext(StoreContext);
 
   const navigate = useNavigate();
@@ -62,7 +63,8 @@ const PlaceOrder = () => {
 
     food_list.forEach((item) => {
       if (cartItems[item._id] > 0) {
-        let itemInfo = { ...item, quantity: cartItems[item._id] };
+        const extra = getPortionExtra ? getPortionExtra(item._id) : 0;
+        let itemInfo = { ...item, price: item.price + extra, quantity: cartItems[item._id] };
         orderItems.push(itemInfo);
       }
     });
@@ -72,7 +74,10 @@ const PlaceOrder = () => {
       items: orderItems,
       amount: Number(totalUSD.toFixed(2)),
       promoCode,
-      discount
+      discount: Number((discount + goldDiscount).toFixed(2)),
+      deliveryTip,
+      deliverySlot,
+      deliveryInstructions
     };
 
     try {
@@ -88,17 +93,17 @@ const PlaceOrder = () => {
         }
       } else {
         const response = await axios.post(`${url}/api/order/place`, orderData, { headers: { token } });
-        if (response.data.success) {
+        if (response.data.success && response.data.session_url) {
           const { session_url } = response.data;
           clearPromoCode();
           window.location.replace(session_url);
         } else {
-          showToast("Error initiating Stripe payment", "error");
+          showToast(response.data.message || "Stripe payment unavailable. Try Cash on Delivery (COD).", "error");
         }
       }
     } catch (error) {
       console.error("Payment error:", error);
-      showToast("Something went wrong while placing the order.", "error");
+      showToast(error.response?.data?.message || "Payment failed. Please try Cash on Delivery (COD).", "error");
     } finally {
       setSubmitting(false);
     }
@@ -189,11 +194,29 @@ const PlaceOrder = () => {
                 <hr />
               </>
             )}
+            {goldDiscount > 0 && (
+              <>
+                <div className="cart-total-details" style={{ color: '#eab308' }}>
+                  <p>👑 Gold / VIP Extra 10%</p>
+                  <p>-${goldDiscount.toFixed(2)}</p>
+                </div>
+                <hr />
+              </>
+            )}
             <div className="cart-total-details">
               <p>Delivery Fee</p>
               <p>${deliveryFee}</p>
             </div>
             <hr />
+            {deliveryTip > 0 && (
+              <>
+                <div className="cart-total-details">
+                  <p>Delivery Partner Tip</p>
+                  <p>${deliveryTip.toFixed(2)}</p>
+                </div>
+                <hr />
+              </>
+            )}
             <div className="cart-total-details">
               <b>Total</b>
               <b>${totalUSD.toFixed(2)} <span className="inr-subtext">(₹{totalINR.toFixed(2)})</span></b>

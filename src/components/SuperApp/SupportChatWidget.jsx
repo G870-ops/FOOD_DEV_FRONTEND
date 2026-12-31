@@ -3,9 +3,9 @@ import { StoreContext } from '../../context/StoreContext';
 import './SuperApp.css';
 
 const QUICK_PROMPTS = [
-  { label: 'Best Promo Codes?', reply: 'Use TOMATO20 (20% off), WELCOME10 ($10 off), BLINK10 (15% off + Free Delivery), or FREEDEL!' },
-  { label: '10-Min Delivery?', reply: 'Items in "10-Min Mart" dispatch via Blinkit Express in 8–10 mins to your pinned address.' },
-  { label: 'How to get Free Delivery?', reply: 'Order $25+ OR activate Zomato Gold / Swiggy One Pass in the Dine-Out / VIP menu!' }
+  { label: 'Best Promo Codes?', reply: 'Use TOMATO20 (20% off), WELCOME10 ($10 off), FLASH15 (15% off + Free Delivery), or FREEDEL!' },
+  { label: '10-Min Delivery?', reply: 'Items in "10-Min Mart" dispatch via 10-Min Express in 8–10 mins to your pinned address.' },
+  { label: 'How to get Free Delivery?', reply: 'Order $25+ OR activate Gold / VIP One Pass in the Dine-Out menu!' }
 ];
 
 const SupportChatWidget = () => {
@@ -20,7 +20,7 @@ const SupportChatWidget = () => {
     if (!text.trim()) return;
     const reply =
       presetReply ||
-      'Thanks! Our 24x7 Zomato/Swiggy/Blinkit Priority Support team is tracking your request. Try promo BLINK10 for 15% off!';
+      'Thanks! Our 24x7 Priority Support team is tracking your request. Try promo FLASH15 for 15% off!';
     setMessages((prev) => [...prev, { from: 'user', text }, { from: 'bot', text: reply }]);
     setInput('');
   };

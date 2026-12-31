@@ -8,9 +8,9 @@ import { StoreContext } from '../../context/StoreContext'
 import '../../components/SuperApp/SuperApp.css'
 
 const OFFERS = [
-  { code: 'TOMATO20', title: '20% OFF', desc: 'Zomato Super Saver on all orders' },
-  { code: 'BLINK10', title: '15% OFF + FREE DEL', desc: 'Blinkit 10-Min Express Deal' },
-  { code: 'WELCOME10', title: '$10 FLAT OFF', desc: 'Swiggy Welcome Feast Offer' },
+  { code: 'TOMATO20', title: '20% OFF', desc: 'Super Saver on all orders' },
+  { code: 'FLASH15', title: '15% OFF + FREE DEL', desc: '10-Min Express Deal' },
+  { code: 'WELCOME10', title: '$10 FLAT OFF', desc: 'Welcome Feast Offer' },
   { code: 'FREEDEL', title: 'FREE DELIVERY', desc: 'Zero delivery fee on your order' }
 ];
 

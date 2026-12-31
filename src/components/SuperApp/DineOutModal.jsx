@@ -28,7 +28,7 @@ const DineOutModal = ({ onClose }) => {
 
         <div className="gold-pass-banner">
           <div>
-            <h3>👑 Zomato Gold / Swiggy One Pass</h3>
+            <h3>👑 Gold / VIP One Pass</h3>
             <p>Unlock Unlimited FREE Delivery + Extra 10% Off + Priority 10-Min Dispatch</p>
           </div>
           <button
