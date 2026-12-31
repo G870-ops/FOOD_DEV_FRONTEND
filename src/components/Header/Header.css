@@ -1,9 +1,9 @@
 .header {
     height: 34vw;
     margin: 30px auto;
-    /* Sets image to no-repeat and centers it horizontally at the top */
-    background: url('/header_img.png') no-repeat top center;
-    background-size: cover; /* Use 'cover' to fill or 'contain' to fit without cropping */
+    /* Sets image to no-repeat and centers it */
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.05) 60%), url('/header_img.jpg') no-repeat center center;
+    background-size: cover;
     position: relative;
     border-radius: 16px;
     overflow: hidden;
