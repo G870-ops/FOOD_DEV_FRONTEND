@@ -22,6 +22,9 @@ import combosImg from './menus/combos.jpg';
 import soloComboImg from './menus/solo_combo.jpg';
 import seafoodImg from './menus/seafood.jpg';
 import fishCurryAppamImg from './menus/fish_curry_appam.jpg';
+import coldCoffeeCroissantImg from './menus/cold_coffee_croissant.jpg';
+import nachosSalsaImg from './menus/nachos_salsa.jpg';
+import smoothieBowlImg from './menus/smoothie_bowl.jpg';
 
 export const ALL_MENU_CATEGORIES = [
   { menu_name: "Pizza", menu_image: pizzaImg, icon: "🍕" },
@@ -368,7 +371,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_mart_1",
     name: "Chilled Cold Coffee & Croissant Pack",
-    image: beveragesImg,
+    image: coldCoffeeCroissantImg,
     price: 9,
     description: "Blinkit 10-Min Express: Ready-to-drink Belgian cold brew + buttery French croissant.",
     category: "10-Min Mart",
@@ -382,7 +385,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_mart_2",
     name: "Party Chips, Nachos & Salsa Dip Box",
-    image: streetFoodImg,
+    image: nachosSalsaImg,
     price: 8,
     description: "Blinkit 10-Min Express: Crispy tortilla chips, peri-peri fries mix & tangy salsa.",
     category: "10-Min Mart",
@@ -396,7 +399,7 @@ export const EXPANDED_DISHES = [
   {
     _id: "exp_mart_3",
     name: "Fresh Fruit & Berry Smoothie Bowl",
-    image: breakfastImg,
+    image: smoothieBowlImg,
     price: 11,
     description: "Blinkit 10-Min Express: Farm-fresh berries, greek yogurt, honey & granola crunch.",
     category: "10-Min Mart",

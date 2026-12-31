@@ -10,6 +10,7 @@ const Navbar = ({ setShowLogin }) => {
   const [menu, setMenu] = useState("home");
   const [showLocModal, setShowLocModal] = useState(false);
   const [showDineModal, setShowDineModal] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const {
     getTotalCartAmount,
@@ -150,8 +151,47 @@ const Navbar = ({ setShowLogin }) => {
               </ul>
             </div>
           )}
+          {/* Mobile Hamburger Menu Button */}
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            title="Menu"
+          >
+            {mobileMenuOpen ? '✕' : '☰'}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Slide-Down Menu Bar */}
+      {mobileMenuOpen && (
+        <ul className="mobile-navbar-drawer">
+          <li
+            onClick={() => { setMenu("home"); setMobileMenuOpen(false); }}
+            className={menu === "home" ? "active" : ""}
+          >
+            <Link to='/'>🏠 Home</Link>
+          </li>
+          <li
+            onClick={() => { setMenu("menu"); setMobileMenuOpen(false); }}
+            className={menu === "menu" ? "active" : ""}
+          >
+            <a href='#explore-menu'>🍴 Menu</a>
+          </li>
+          <li
+            onClick={() => { setShowDineModal(true); setMobileMenuOpen(false); }}
+          >
+            <span>{isGoldMember ? '👑 Gold & Dine-Out' : '🍽️ Gold & Dine-Out'}</span>
+          </li>
+          <li
+            onClick={() => { setMenu("contact-us"); setMobileMenuOpen(false); }}
+            className={menu === "contact-us" ? "active" : ""}
+          >
+            <a href='#footer'>📞 Contact Us</a>
+          </li>
+        </ul>
+      )}
 
       {showSearchBar && (
         <div className="navbar-floating-search">
