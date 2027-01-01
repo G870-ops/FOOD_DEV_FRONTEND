@@ -72,7 +72,7 @@ const LoginPopup = ({ setShowLogin }) => {
         if (response.data.user) {
           setUser(response.data.user);
         }
-        showToast("Signed in as HR Demo User ⚡", "success");
+        showToast("Signed in as Demo User ⚡", "success");
         setShowLogin(false);
       } else {
         setErrorMsg(response.data.message || "Demo login failed");

@@ -8,7 +8,7 @@
 
 ## ✨ Key Features
 
-- **1-Click Demo Login (HR / Evaluator Ready)**: Instant access without manual signup via `⚡ Demo Login (1-Click Test)`.
+- **1-Click Demo Login**: Instant access without manual signup via `⚡ Demo Login (1-Click Test)`.
 - **21 Food & Express Categories**: Pizza, Burgers, Biryani, Indian Thali, South Indian, Chinese, Street Food, Breakfast, Beverages, Healthy & Keto, Combos, Seafood, 10-Min Mart, and classic favorites — each with unique dish-specific photography.
 - **Smart Search, Veg/Non-Veg & Mood Filters**: Instant keyword search, Pure Veg master toggle, Dietary filters (`Pure Veg`, `Non-Veg`, `Quick <= 20m`, `Under $15`, `Favorites`), Mood Picker, and Price/Rating sorting.
 - **Interactive Dish Inspection & Reviews**: Rotate dishes 360° in WebGL, customize portion size (`Regular` / `Medium` / `Large`), spice level, and cooking instructions, plus submit star ratings & reviews.
