@@ -12,6 +12,8 @@ import ThreeBackground from './components/ThreeD/ThreeBackground'
 import Toast from './components/Toast/Toast'
 import FloatingCartBar from './components/SuperApp/FloatingCartBar'
 import SupportChatWidget from './components/SuperApp/SupportChatWidget'
+import MobileBottomNav from './components/MobileBottomNav/MobileBottomNav'
+import InstallAppPrompt from './components/InstallAppPrompt/InstallAppPrompt'
 import { StoreContext } from './context/StoreContext'
 
 const App = () => {
@@ -37,6 +39,8 @@ const App = () => {
       <Footer />
       <FloatingCartBar />
       <SupportChatWidget />
+      <MobileBottomNav setShowLogin={setShowLogin} />
+      <InstallAppPrompt />
     </>
   )
 }

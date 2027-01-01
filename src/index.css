@@ -102,3 +102,9 @@ body.dark .food-item:hover {
     margin: auto;
   }
 }
+
+@media (max-width: 750px) {
+  body {
+    padding-bottom: 72px;
+  }
+}

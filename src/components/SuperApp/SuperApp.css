@@ -479,7 +479,7 @@ body.dark .offer-card {
   }
 
   .support-widget-wrap {
-    bottom: 78px;
+    bottom: 132px;
     right: 14px;
     left: auto;
   }
@@ -490,7 +490,7 @@ body.dark .offer-card {
   }
 
   .floating-cart-bar {
-    bottom: 12px;
+    bottom: 70px;
     width: 92%;
     padding: 10px 16px;
   }

@@ -1,0 +1,19 @@
+{
+  "name": "QuickBite — Fresh Food & Express Delivery",
+  "short_name": "QuickBite",
+  "description": "Order fresh meals, 10-minute express essentials, and track deliveries live.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#ff6347",
+  "background_color": "#0b0f19",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 750px) {
+  .mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1200;
+    height: 62px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.1);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+  }
+
+  body.dark .mobile-bottom-nav {
+    background: rgba(11, 15, 25, 0.96);
+    border-top-color: rgba(0, 255, 204, 0.25);
+  }
+
+  .mbn-item {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    padding: 4px 0;
+  }
+
+  body.dark .mbn-item {
+    color: #94a3b8;
+  }
+
+  .mbn-item.active {
+    color: tomato;
+    font-weight: 700;
+  }
+
+  body.dark .mbn-item.active {
+    color: #00ffcc;
+  }
+
+  .mbn-icon {
+    position: relative;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .mbn-label {
+    font-size: 10px;
+    line-height: 1.1;
+  }
+
+  .mbn-badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 50%;
+    background: tomato;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
