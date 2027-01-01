@@ -212,6 +212,14 @@ const StoreContextProvider = (props) => {
       showToast("Add items to cart before applying a promo code", "error");
       return false;
     }
+    if (code === "FIRST50") {
+      const disc = Number(Math.min(15, subtotal * 0.5).toFixed(2));
+      setPromoCode(code);
+      setDiscount(disc);
+      setFreeDelivery(false);
+      showToast(`Promo FIRST50 applied! Saved $${disc} (50% OFF) 🎉`, "success");
+      return true;
+    }
     if (code === "TOMATO20") {
       const disc = Number((subtotal * 0.2).toFixed(2));
       setPromoCode(code);
@@ -243,7 +251,7 @@ const StoreContextProvider = (props) => {
       showToast(`Promo ${code} applied! Saved $${disc} + Free Delivery ⚡`, "success");
       return true;
     }
-    showToast("Invalid promo code. Try TOMATO20, WELCOME10, FREEDEL, or FLASH15", "error");
+    showToast("Invalid promo code. Try FIRST50, TOMATO20, WELCOME10, FREEDEL, or FLASH15", "error");
     return false;
   };
 

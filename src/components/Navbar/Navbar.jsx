@@ -61,7 +61,10 @@ const Navbar = ({ setShowLogin }) => {
       {showDineModal && <DineOutModal onClose={() => setShowDineModal(false)} />}
       <div className='navbar'>
         <div className="navbar-left-group">
-          <Link to='/'><img src={assets.logo} alt="Logo" className='logo' /></Link>
+          <Link to='/' className='quickbite-logo'>
+            <span className='quickbite-logo-icon'>🍔</span>
+            <span>Quick<span>Bite.</span></span>
+          </Link>
           <button
             type="button"
             className="navbar-loc-btn"

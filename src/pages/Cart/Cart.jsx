@@ -206,7 +206,18 @@ const Cart = () => {
           </div>
 
           <div style={{ display: 'flex', gap: '10px', marginTop: '16px', flexWrap: 'wrap' }}>
-            <button onClick={() => navigate('/order')} style={{ flex: 1 }}>PROCEED TO CHECKOUT</button>
+            <button
+              onClick={() => {
+                if (subtotal <= 0) {
+                  showToast("Your cart is empty! Add delicious dishes before checkout.", "error");
+                  return;
+                }
+                navigate('/order');
+              }}
+              style={{ flex: 1 }}
+            >
+              PROCEED TO CHECKOUT
+            </button>
             {subtotal > 0 && (
               <button
                 type="button"
@@ -250,7 +261,7 @@ const Cart = () => {
               )}
             </div>
             <p style={{ fontSize: '12px', marginTop: '8px', color: '#94a3b8' }}>
-              Available codes: <b>TOMATO20</b> (20% off), <b>WELCOME10</b> ($10 off), <b>FREEDEL</b> (Free delivery)
+              Available codes: <b>FIRST50</b> (50% off), <b>FLASH15</b> (15% off + Free Delivery), <b>WELCOME10</b> ($10 off), <b>FREEDEL</b> (Free delivery)
             </p>
           </div>
         </div>

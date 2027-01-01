@@ -412,3 +412,37 @@ body.dark .navbar-floating-search {
     color: #00ffcc;
   }
 }
+
+.quickbite-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  text-decoration: none;
+  color: #1e293b;
+  white-space: nowrap;
+}
+
+body.dark .quickbite-logo {
+  color: #f8fafc;
+}
+
+.quickbite-logo span span {
+  color: tomato;
+}
+
+body.dark .quickbite-logo span span {
+  color: #00ffcc;
+}
+
+.quickbite-logo-icon {
+  font-size: 24px;
+}
+
+@media (max-width: 750px) {
+  .quickbite-logo {
+    font-size: 21px;
+  }
+}

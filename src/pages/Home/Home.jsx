@@ -8,7 +8,7 @@ import { StoreContext } from '../../context/StoreContext'
 import '../../components/SuperApp/SuperApp.css'
 
 const OFFERS = [
-  { code: 'TOMATO20', title: '20% OFF', desc: 'Super Saver on all orders' },
+  { code: 'FIRST50', title: '50% OFF • FIRST50', desc: 'Flat 50% off (up to $15) on your order' },
   { code: 'FLASH15', title: '15% OFF + FREE DEL', desc: '10-Min Express Deal' },
   { code: 'WELCOME10', title: '$10 FLAT OFF', desc: 'Welcome Feast Offer' },
   { code: 'FREEDEL', title: 'FREE DELIVERY', desc: 'Zero delivery fee on your order' }

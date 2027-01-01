@@ -13,7 +13,10 @@ const Footer = () => {
     <div className='footer' id='footer'>
       <div className="footer-content">
         <div className="footer-content-left">
-          <img src={assets.logo} alt="Inspirational Logo" onClick={scrollToTop} style={{ cursor: 'pointer' }} />
+          <div className='quickbite-logo quickbite-footer-logo' onClick={scrollToTop} style={{ cursor: 'pointer' }}>
+            <span className='quickbite-logo-icon'>🍔</span>
+            <span>Quick<span>Bite.</span></span>
+          </div>
 
           <p>Food delivery is simply the art of bringing culinary passion straight to your doorstep. From local neighborhood kitchens to gourmet dining, delivery services have connected hungry food lovers with freshly prepared meals ever since the rise of modern hospitality, when visionary chefs and couriers transformed how the world enjoys dining at home.</p>
           <div className="footer-social-icons">
@@ -77,7 +80,7 @@ const Footer = () => {
       </div>
       <hr />
 
-      <p className="footer-copyright">Copyright © 2026 Inspirational.com - All Rights Reserved.</p>
+      <p className="footer-copyright">Copyright © 2027 QuickBite. All Rights Reserved.</p>
     </div>
   )
 }
