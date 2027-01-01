@@ -62,7 +62,7 @@ const Navbar = ({ setShowLogin }) => {
       <div className='navbar'>
         <div className="navbar-left-group">
           <Link to='/' className='quickbite-logo'>
-            <span className='quickbite-logo-icon'>🍔</span>
+            <img src='/favicon.svg' alt='QuickBite' style={{ width: '32px', height: '32px', borderRadius: '8px' }} />
             <span>Quick<span>Bite.</span></span>
           </Link>
           <button

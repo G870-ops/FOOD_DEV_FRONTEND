@@ -14,7 +14,7 @@ const Footer = () => {
       <div className="footer-content">
         <div className="footer-content-left">
           <div className='quickbite-logo quickbite-footer-logo' onClick={scrollToTop} style={{ cursor: 'pointer' }}>
-            <span className='quickbite-logo-icon'>🍔</span>
+            <img src='/favicon.svg' alt='QuickBite' style={{ width: '34px', height: '34px', borderRadius: '9px' }} />
             <span>Quick<span>Bite.</span></span>
           </div>
 
